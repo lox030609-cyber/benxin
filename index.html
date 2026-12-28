@@ -962,7 +962,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
       list.push({ id: "clerk", name: "庫吏", x: 9, y: 4, color: "#4a5878", kind: "npc" });
       list.push({ id: "victim", name: "災民", x: 13, y: 8, color: "#6a5848", kind: "npc" });
       list.push({ id: "dike", name: "河堤", x: 9, y: 9, color: "#5a6a78", kind: "spot" });
-      player = { x: 2, y: 9, dir: "up" };
+      player = { x: 2, y: 7, dir: "up" };
     } else if (st === 4) {
       for (let y = 1; y < ROWS - 1; y++) { if (y !== 6) { m[y][9] = "T"; } }
       m[6][9] = ".";
@@ -970,7 +970,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
       list.push({ id: "giver", name: "施食者", x: 4, y: 6, color: "#7a4030", kind: "npc" });
       list.push({ id: "bandit", name: "強人", x: 12, y: 4, color: "#4a3038", kind: "npc" });
       list.push({ id: "friend", name: "同伴", x: 13, y: 8, color: "#3a5a6a", kind: "npc" });
-      player = { x: 2, y: 6, dir: "right" };
+      player = { x: 2, y: 5, dir: "right" };
     }
     const blockTiles = (coords, token) => {
       coords.forEach(([x, y]) => {
@@ -990,9 +990,32 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
       blockTiles([[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1],[12,1],[13,1],[14,1],[15,1],[16,1]], "X");
       // river below the embankment
       blockTiles([[1,10],[2,10],[3,10],[4,10],[5,10],[6,10],[7,10],[8,10],[9,10],[10,10],[11,10],[12,10],[13,10],[14,10],[15,10],[16,10]], "~");
+      // stone embankment face and railing: cannot stand in the river or walk through the fence
+      // X blocks movement without drawing extra screen-wall sprites over the painted railing
+      blockTiles([[1,9],[2,9],[3,9],[4,9],[5,9],[6,9],[7,9],[8,9],[9,9],[10,9],[11,9],[12,9],[13,9],[14,9],[15,9],[16,9]], "X");
+      // the whole railing row is the embankment: do not stand on the fence
+      blockTiles([[1,8],[2,8],[3,8],[4,8],[5,8],[6,8],[7,8],[8,8],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[15,8],[16,8]], "X");
+      // decorative screen wall in front of the yamen; central stairs at x=8 and x=9 stay open
+      blockTiles([[4,3],[5,3],[6,3],[7,3],[10,3],[11,3],[12,3],[13,3]], "X");
     } else if (st === 4) {
       // rocky cliff piles at the corners
       blockTiles([[1,1],[2,1],[1,2],[1,9],[1,10],[2,10],[15,1],[16,1],[16,2],[15,10],[16,9],[16,10]], "X");
+      // Walk only on the painted middle road.
+      // Row 6 is the road from left to right.
+      // Row 5 is the upper part of that road only on the left (x=1..6);
+      // from x=7 rightward, row 5 is cracked roadside above the road.
+      // The upper lane also lets the player walk around 施食者 at (4,6).
+      const offRoad = [];
+      for (let y = 1; y <= 10; y++) {
+        for (let x = 1; x <= 16; x++) {
+          if (y === 6) continue;
+          if (y === 5 && x <= 6) continue;
+          offRoad.push([x, y]);
+        }
+      }
+      blockTiles(offRoad, "X");
+      m[6][9] = ".";
+      // x=9 is an invisible tree column except on the road itself.
     }
     mapData = m;
     npcs = list;
@@ -1029,7 +1052,21 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
   }
 
   function nearNpc() {
-    return npcs.find((n) => Math.abs(n.x - player.x) + Math.abs(n.y - player.y) === 1) || null;
+    const adj = npcs.find((n) => Math.abs(n.x - player.x) + Math.abs(n.y - player.y) === 1);
+    if (adj) return adj;
+    // Stage 4: 強人 and 同伴 stand beside the road. Talk from the road next to them.
+    if (playStage === 4 && player.y === 6) {
+      const side = npcs
+        .filter((n) => (n.id === "bandit" || n.id === "friend") && Math.abs(n.x - player.x) <= 1)
+        .sort((a, b) => (Math.abs(a.x - player.x) + Math.abs(a.y - player.y)) - (Math.abs(b.x - player.x) + Math.abs(b.y - player.y)));
+      if (side.length) return side[0];
+    }
+    // Stage 3: 河堤 stands on the blocked embankment. Talk from the courtyard tile above it.
+    if (playStage === 3) {
+      const dike = npcs.find((n) => n.id === "dike");
+      if (dike && player.y === 7 && Math.abs(player.x - dike.x) <= 1) return dike;
+    }
+    return null;
   }
 
   function tileColor(t, x, y) {
@@ -1271,8 +1308,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     choiceButtons.forEach((ch, i) => {
       const b = document.createElement("button");
       b.type = "button";
-      const hint = ch.hint && !/欲望|本心/.test(ch.hint) ? ch.hint : "";
-      b.innerHTML = (i + 1) + "．" + ch.label + (hint ? "<small>" + hint + "</small>" : "");
+      b.textContent = (i + 1) + "．" + ch.label;
       b.addEventListener("click", () => ch.act());
       box.appendChild(b);
     });
@@ -1348,7 +1384,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     const q = state.quests[1];
     if (n.id === "fisher") {
       if (q[0]) return say("漁翁", "魚已經在你手裏。回去的路上，自己看清楚。");
-      openDialog("漁翁", "後生，溪裏有魚。你去溪邊釣一尾吧。只取所需，便夠了。若你想多拿，連我的魚簍也可以據為己有，只是心裏會開始只顧自己。", [
+      openDialog("漁翁", "後生，溪裏有魚。你去溪邊釣一尾吧。", [
         { label: "去溪邊釣魚", act: () => say("漁翁", "溪邊就在東面水旁。站在岸上，對着溪水交談，便可下釣。") }
       ]);
       return;
@@ -1421,7 +1457,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
         markQuest(1, 2);
         finishChoice("陳嬸", "你兩樣都不給，轉身離開。陳嬸站在門口，屋裏的病人仍躺在草蓆上，沒有一口吃的。", 22, "不給食物", null, "cq_refuse_chen");
       } });
-      openDialog("陳嬸", "我家病人病重，求一口吃的。魚可以充飢，但效用較低；熊掌滋補，效用較高。你願意給哪一樣？", choices);
+      openDialog("陳嬸", "我家病人病重，求一口吃的。你願意給哪一樣？", choices);
     }
   }
 
@@ -1431,7 +1467,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     if (n.id === "merchant") {
       if (q[0]) return say(n.name, "這件事已經過去了。");
       if (state.inv.paw > 0) {
-        openDialog("商人", "這熊掌我出高價，三十錢。你留下它，本可以救人。如今換成錢，之後可以享受。", [
+        openDialog("商人", "這熊掌我出高價，三十錢。你賣不賣？", [
           { label: "賣出熊掌，換三十錢", hint: "錢增加，欲望值上升", act: () => {
             state.inv.paw -= 1; state.inv.money += 30; state.flags.soldPaw = true; markQuest(2, 0);
             finishChoice("商人", "熊掌賣了，你袋裏多了三十錢。商人笑着把錢交給你。這些錢可以留待享受，粥廠那邊卻沒有等到這份食物。", 12, "賣熊掌", null, "cq_sell_paw");
@@ -1457,7 +1493,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     }
     if (n.id === "wheel") {
       if (q[1]) return say("水車", "渡牌的事已經解決。");
-      openDialog("水車", "要過前面的關，需要一塊渡牌。村口公用水車的木牌正好合用，但那是全村取水用的。拆走它，立刻就有；不破壞，也可以幫村民修好水渠，他們會另做一塊給你，只是要花時間。", [
+      openDialog("水車", "要過前面的關，需要一塊渡牌。村口公用水車的木牌正好合用，但那是全村取水用的。你怎樣做？", [
         { label: "拆走公用水車的木牌", hint: "立刻得到渡牌，欲望值上升", act: () => {
           state.inv.token += 1; markQuest(2, 1);
           finishChoice("水車", "你拆走木牌，做成渡牌。水車停了，村人提着空桶，要繞遠路去取水。", 16, "拆公用水車", null, "cq_wheel_broken");
@@ -1468,7 +1504,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     }
     if (n.id === "herbal") {
       if (q[2]) return say("藥翁", "藥的事，你已經作過選擇。");
-      openDialog("藥翁", "我這包藥是留給孫兒的。你若要它作過關的信物，可以騙我說藥已經壞了，低價拿走。也可以不騙，幫我挑水、整理藥櫃，我願意分你一份。", [
+      openDialog("藥翁", "我這包藥是留給孫兒的。你若要它作過關的信物，你怎樣做？", [
         { label: "騙他說藥已壞，低價拿走", hint: "欲望值上升", act: () => {
           state.inv.money += 2; markQuest(2, 2);
           finishChoice("藥翁", "他信了，低價把藥給你。你拿走了藥，藥翁的孫兒躺在蓆上，少了那一包藥。", 14, "騙藥", null, "cq_cheat_med");
@@ -1480,7 +1516,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     if (n.id === "wine") {
       if (state.inv.money <= 0) return say("酒肆", "沒有錢，便不必進來。");
       if (state.flags.wineDone) return say("酒肆", "宴席已經散了。");
-      openDialog("酒肆", "客官，袋裏有錢，便來飲宴。熊掌換來的錢，也可以這樣花掉。", [
+      openDialog("酒肆", "客官，袋裏有錢，便來飲宴。", [
         { label: "花二十錢宴飲享樂", hint: "若錢不夠，會花光現有的錢。", act: () => {
           const spend = Math.min(20, state.inv.money);
           state.inv.money -= spend;
@@ -1567,7 +1603,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     const q = state.quests[3];
     if (n.id === "rich") {
       if (q[0]) return say("富戶", "判決已經寫下。");
-      openDialog("富戶", "大人，這五十兩請收下。對門那戶窮人的田，判給我吧。你若不受，我也不會再來。", [
+      openDialog("富戶", "大人，這五十兩請收下。對門那戶窮人的田，判給我吧。", [
         { label: "收下銀兩，把田判給富戶", hint: "得到錢，窮人失田，欲望值上升", act: () => {
           state.inv.money += 50; markQuest(3, 0);
           finishChoice("富戶", "你收下五十兩銀子，把田判給富戶。出了縣衙，你看見失田的窮人餓死在路邊，而富戶的田一連片，直到天邊。", 18, "受賄奪田", null, "cq_bribe");
@@ -1581,7 +1617,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     }
     if (n.id === "clerk") {
       if (q[1]) return say("庫吏", "庫裏的帳，已經按你的意思記了。");
-      openDialog("庫吏", "修堤的公款在庫裏。堤若不修，雨季一到，下游百姓會遭殃。你若把這筆錢拿走，眼前沒有人知道。", [
+      openDialog("庫吏", "修堤的公款在庫裏。你怎樣處置這筆錢？", [
         { label: "挪用修堤公款", hint: "得到錢，欲望值上升", act: () => {
           state.inv.money += 40; state.flags.stoleDike = true; markQuest(3, 1);
           finishChoice("庫吏", "你把修堤公款拿走，袋裏多了錢。堤身仍有裂縫。雨季若來，下游的房屋和田地會先被水淹。", 18, "挪用公款", null, "cq_dike_stolen");
@@ -1598,7 +1634,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     }
     if (n.id === "victim") {
       if (q[2]) return say("災民", "倉門的事，已經定了。");
-      openDialog("災民", "上司要你報「境內平安」。若你照報，我們得不到倉米。若你如實上報並開倉，可能丟官。我們已經幾天沒有飯吃。", [
+      openDialog("災民", "上司要你報「境內平安」。我們已經幾天沒有飯吃。你怎樣回報？", [
         { label: "謊報平安，不開倉", hint: "保住官位", act: () => {
           markQuest(3, 2);
           finishChoice("災民", "你報了平安，倉門沒有開。災民在緊閉的倉門外散去，有人餓倒在路旁，官位卻還在。", 16, "謊報不開倉", null, "cq_closed_granary");
@@ -1616,7 +1652,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     const q = state.quests[4];
     if (n.id === "giver") {
       if (q[0]) return say("施食者", "那一聲呼喝，已經過去。");
-      openDialog("施食者", "路旁有人擺了食物。他揚起臉，呼喝：「嗟！來食！」食物丟在地上。吃了，可以活命；不吃，便要挨餓。", [
+      openDialog("施食者", "路旁有人擺了食物。他揚起臉，呼喝：「嗟！來食！」食物丟在地上。", [
         { label: "低頭吃下這嗟來之食", hint: "保住性命，受辱", act: () => {
           state.flags.ate = true; markQuest(4, 0);
           finishChoice("施食者", "你低頭吃下地上的食物。命保住了，那一聲「嗟」卻留在耳邊，施食者仍在旁邊指着你。", 14, "食嗟來之食", null, "cq_shame_eat");
@@ -1630,7 +1666,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     }
     if (n.id === "bandit") {
       if (q[1]) return say("強人", "你已經選過跪或不跪。");
-      openDialog("強人", "跪下，把尊嚴放下，我便饒你，也不搶你身上的東西。不跪，便要受辱。", [
+      openDialog("強人", "強人拿着棍攔在路上，喝道：「跪下。」", [
         { label: "跪下求饒", hint: "免受打罵", act: () => {
           state.flags.knelt = true; markQuest(4, 1);
           finishChoice("強人", "你跪下了。強人笑着放你走。膝上的土，比罵聲更難拍掉。", 12, "跪求", null, "cq_kneel");
@@ -1644,7 +1680,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     }
     if (n.id === "friend") {
       if (q[2]) return say("同伴", "事情已經過去。");
-      openDialog("同伴", "追捕的人要你供出同伴。供出來，你可以走，他會被抓。不供，你要自己承擔。", [
+      openDialog("同伴", "追捕的人要你供出同伴。你怎樣做？", [
         { label: "出賣同伴，換自己平安", hint: "欲望值上升", act: () => {
           markQuest(4, 2);
           finishChoice("同伴", "你說出了他的名字。你走了，他被帶走。", 18, "出賣同伴", null, "cq_betray");
