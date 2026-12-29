@@ -1070,9 +1070,9 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
     if (hasActiveRun()) items.push({ id: "continue", label: "繼續遊戲" });
     items.push({ id: "gallery", label: "圖鑑" });
     items.push({ id: "achievements", label: "成就" });
-    if (hasActiveRun()) items.push({ id: "endgame", label: "結束遊戲" });
     items.push({ id: "help", label: "說明" });
     items.push({ id: "about", label: "關於" });
+    if (hasActiveRun()) items.push({ id: "endgame", label: "結束遊戲" });
     return items;
   }
   function startedOrSaved() {
@@ -1173,6 +1173,7 @@ window.ART = {"c_bandit": "data:image/webp;base64,UklGRrBNAABXRUJQVlA4WAoAAAAQAA
 
   function helpHTML() {
     return "<p>按「開始遊戲」進入含五個階段的地圖。只有已解鎖的地區可以進入，過完一關才開放下一處。進行中可按「繼續遊戲」；「圖鑑」「成就」記錄本場解鎖，直至按「結束遊戲」才清空。</p>" +
+      "<p>圖鑑按四個階段、十二關卡，收錄二十四張選擇後果圖；要在同一場遊戲裏持續遊玩，見過的圖才會解鎖，全部見過才會全部顯示。成就共二十四項，圍繞本心得失、欲望盛衰，以及選擇對人的傷害；未按「結束遊戲」前，已解鎖的圖鑑和成就都會保存。</p>" +
       "<p>第一至第四階段中，你扮演古人，走近路邊的人或物，完成三件任務。每件任務都要完成。</p>" +
       "<p>欲望值由 0 開始，最終結局按最終欲望值判斷。</p>" +
       "<p>移動：方向鍵或 WASD，也可以按畫面方向掣。交談：空白鍵或 Enter，或按「交談」。選擇：點按鈕，或按數字 1、2、3。Esc 或「地圖」返回階段地圖。</p>" +
