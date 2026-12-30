@@ -1415,6 +1415,9 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       blockTiles([[1,8],[2,8],[3,8],[4,8],[5,8],[6,8],[7,8],[8,8],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[15,8],[16,8]], "X");
       // decorative screen wall in front of the yamen; central stairs at x=8 and x=9 stay open
       blockTiles([[4,3],[5,3],[6,3],[7,3],[10,3],[11,3],[12,3],[13,3]], "X");
+      // Left courtyard tree beside the stone lantern: painted canopy, trunk and planter.
+      // X blocks movement without drawing additional sprites over the painting.
+      blockTiles([[1,2],[2,2],[1,3],[2,3],[1,4],[2,4]], "X");
     } else if (st === 4) {
       // rocky cliff piles at the corners
       blockTiles([[1,1],[2,1],[1,2],[1,9],[1,10],[2,10],[15,1],[16,1],[16,2],[15,10],[16,9],[16,10]], "X");
@@ -1649,8 +1652,29 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     return false;
   }
 
+  function relocateStage3TreePlayer() {
+    if (playStage !== 3 || !player) return false;
+    if (player.x < 1 || player.x > 2 || player.y < 2 || player.y > 4) return false;
+    let best = null, bestDist = Infinity;
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        if (blocked(x, y)) continue;
+        const dist = (x - player.x) ** 2 + (y - player.y) ** 2;
+        if (dist < bestDist || (dist === bestDist && best && y > best.y)) {
+          best = { x, y };
+          bestDist = dist;
+        }
+      }
+    }
+    if (!best) return false;
+    player.x = best.x;
+    player.y = best.y;
+    return true;
+  }
+
   function move(dir) {
     if (screen !== "play" || dialogOpen || mini || invOpen) return;
+    if (relocateStage3TreePlayer()) { drawGrid(); return; }
     const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
     if (!d) return;
     player.dir = dir;
@@ -2379,7 +2403,9 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
         }
         state.inv.money -= 10;
         state.flags.boughtRice = true;
-        finishChoice("米商", "你花了十錢，買下一碗熱飯，吃下肚去。", 0, "買飯");
+        finishChoice("米商", "你花了十錢，買下一碗熱飯。", 0, "買飯", null, null, () => {
+          if (state.flags.boughtRice && !state.flags.keptRice && !state.flags.sharedRice) offerChildRice();
+        });
       } },
       { label: "替米商工作，賺一碗飯", hint: "要完成一個小遊戲", act: () => startRiceWork() },
       { label: "下次再來", act: () => closeDialog() }
@@ -2463,7 +2489,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       }
       openDialog("藥翁", "我兒子病重。我要一塊渡牌，才能帶他到另一個地方養病。你若有渡牌，可以用它來換這包藥。", [
         { label: "繼續", act: () => {
-          openDialog("藥翁", "我兒子病重，急需渡牌帶他去養病。村口那水車的木牌正好合用，可它是全村取水的公器啊……一塊大石卡住水車，轉不動。若拆走木牌，村人便要繞遠路取水；若能推開大石，或可另得渡牌。你打算怎樣？", choices);
+          openDialog("藥翁", "我兒子病重，急需渡牌帶他去養病。村口那水車的木牌正好用來製作渡牌，可它是全村取水公器啊….你過去看看吧！", choices);
         } }
       ]);
       return;
@@ -2743,7 +2769,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       high: "高欲望　失其本心"
     };
     const texts = {
-      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕不義，即使面對生死。畫面中人已死去，身體枯槁，目光卻清明。路人停下，向他敬重。他不食嗟來之食，也不為保全自己而交出本心。",
+      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕行不義之事，即使面對攸關生死的抉擇，你仍敢於捨生取義。畫面中人雖然已經死去，身體枯槁，但面目安祥。受他幫助的人都停下，向他鞠躬，表達敬意。是的，你已經死去，但死亡只能終止你前進的腳步，並未改變你居仁由義的心。",
       mid: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。",
       high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你失其本心，為萬鐘而不辨禮義。你富有，神情卻麻木，像失去了靈魂。宴席還在，眼睛已經不看人。"
     };
@@ -3779,6 +3805,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
   }
 
   function drawGrid() {
+    relocateStage3TreePlayer();
     const c = $("gridCanvas");
     const wrap = c.parentElement;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -4075,7 +4102,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       high: "高欲望　失其本心"
     };
     const texts = {
-      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕不義，即使面對生死。畫面中人已死去，身體枯槁，目光卻清明。路人停下，向他敬重。他不食嗟來之食，也不為保全自己而交出本心。",
+      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕行不義之事，即使面對攸關生死的抉擇，你仍敢於捨生取義。畫面中人雖然已經死去，身體枯槁，但面目安祥。受他幫助的人都停下，向他鞠躬，表達敬意。是的，你已經死去，但死亡只能終止你前進的腳步，並未改變你居仁由義的心。",
       mid: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。",
       high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你失其本心，為萬鐘而不辨禮義。你富有，神情卻麻木，像失去了靈魂。宴席還在，眼睛已經不看人。"
     };
