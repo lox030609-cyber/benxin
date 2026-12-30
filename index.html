@@ -3286,22 +3286,27 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       return paintInitialWideBoard(ctx, vw, vh, dpr, im);
     }
     const BW = COLS * ART_TILE, BH = ROWS * ART_TILE;
+    const portraitFill = (vw / vh) < (BW / BH) - 0.001;
     const px = (player.x + 0.5) * ART_TILE;
     const py = (player.y + 0.5) * ART_TILE;
-    // Always cover the play area. Landscape used to letterbox with Math.min (contain),
-    // which painted #1c2418 side bars and cropped the side scenery inside a centered 18×12 board.
-    let scale = Math.max(vw / BW, vh / BH);
-    const viewW = vw / scale, viewH = vh / scale;
-    let camX, camY;
-    if (viewW >= BW) camX = (BW - viewW) / 2;
-    else camX = Math.max(0, Math.min(BW - viewW, px - viewW / 2));
-    if (viewH >= BH) camY = (BH - viewH) / 2;
-    else camY = Math.max(0, Math.min(BH - viewH, py - viewH / 2));
-    const board = { x: -camX * scale, y: -camY * scale, w: BW * scale, h: BH * scale, s: scale, cam: true };
+    let scale, camX, camY, board;
+    if (portraitFill) {
+      scale = Math.max(vw / BW, vh / BH);
+      const viewW = vw / scale, viewH = vh / scale;
+      if (viewW >= BW) camX = (BW - viewW) / 2;
+      else camX = Math.max(0, Math.min(BW - viewW, px - viewW / 2));
+      if (viewH >= BH) camY = (BH - viewH) / 2;
+      else camY = Math.max(0, Math.min(BH - viewH, py - viewH / 2));
+      board = { x: -camX * scale, y: -camY * scale, w: BW * scale, h: BH * scale, s: scale, cam: true };
+    } else {
+      scale = Math.min(vw / BW, vh / BH);
+      camX = 0; camY = 0;
+      board = { x: (vw - BW * scale) / 2, y: (vh - BH * scale) / 2, w: BW * scale, h: BH * scale, s: scale, cam: false };
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#1c2418";
     ctx.fillRect(0, 0, vw, vh);
-    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, -dpr * camX * scale, -dpr * camY * scale);
+    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, board.cam ? -dpr * camX * scale : dpr * board.x, board.cam ? -dpr * camY * scale : dpr * board.y);
     if (imgReady(im)) ctx.drawImage(im, 0, 0, BW, BH);
     else { ctx.fillStyle = "#243024"; ctx.fillRect(0, 0, BW, BH); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
