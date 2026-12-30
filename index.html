@@ -1503,7 +1503,17 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
 
   function applySageBridge() {
     if (playStage !== 2 || !mapData.length) return;
-    if (!riverSceneOpen()) return;
+    if (!riverSceneOpen()) {
+      // 守橋人 stands at the bridge from the start. Showing him does not open the bridge.
+      const initialGuard = npcs.find((n) => n.id === "bguard");
+      if (!farBankUnlocked()) {
+        if (initialGuard) { initialGuard.x = 12; initialGuard.y = 10; }
+        else npcs.push({ id: "bguard", name: "守橋人", x: 12, y: 10, color: "#5a6a58", kind: "npc" });
+      } else if (initialGuard) {
+        npcs = npcs.filter((n) => n.id !== "bguard");
+      }
+      return;
+    }
 
     // Keep map at COLS. Open a walkable strip from the market to the bridge head
     // along the lower near bank so the player can return to 藥翁.
