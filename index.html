@@ -754,7 +754,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       { key: "cq_betray", label: "出賣同伴" }, { key: "cq_protect", label: "不賣其友" }
     ]},
     { stage: 5, stageName: "本心", level: 1, name: "結局", heading: "結局", pics: [
-      { key: "end_low", label: "低欲望　未失本心" }, { key: "end_mid", label: "中欲望　反覆妥協，仍能回頭" }, { key: "end_high", label: "高欲望　失其本心" }, { key: "end_sage", label: "本心 · 賢者勿喪" }
+      { key: "end_low", label: "低欲望　獨善其身" }, { key: "end_mid", label: "中欲望　反覆妥協，仍能回頭" }, { key: "end_high", label: "高欲望　失其本心" }, { key: "end_sage", label: "隱藏真結局｜本心 · 賢者勿喪" }
     ]}
   ];
 
@@ -1614,21 +1614,25 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       npcs.push({ id: "victim", name: "災民", x: 13, y: 8, color: "#6a5848", kind: "npc" });
     }
   }
+  const DAM_EGG_WALK = new Set([
+    "3,2", "4,2", "5,2",
+    "2,3", "3,3", "4,3", "5,3", "6,3",
+    "3,4", "4,4", "5,4", "6,4",
+    "3,5", "4,5", "5,5", "6,5", "7,5", "8,5", "9,5", "10,5", "11,5", "12,5",
+    "3,6", "4,6", "5,6", "6,6", "7,6", "8,6", "9,6", "10,6", "11,6", "12,6",
+    "4,7", "5,7", "6,7", "7,7", "8,7", "9,7", "10,7",
+    "4,8", "5,8", "6,8", "7,8",
+    "3,9", "4,9", "5,9"
+  ]);
+
   function enterDamEgg() {
     if (!(state && state.flags && state.flags.fixedDike && state.flags.metSage)) return;
     state.flags.inDamEgg = true;
+    state.flags.visitedDamEgg = true;
     save();
     const m = blankMap("X");
-    const eggWalk = new Set([
-      "3,2", "4,2", "5,2",
-      "2,3", "3,3", "4,3", "5,3", "6,3",
-      "3,4", "4,4", "5,4", "6,4",
-      "3,5", "4,5", "5,5", "6,5", "7,5", "8,5", "11,5", "12,5",
-      "3,6", "4,6", "5,6", "6,6", "7,6", "8,6", "9,6", "10,6", "11,6", "12,6",
-      "4,7", "5,7", "6,7", "7,7", "8,7", "9,7", "10,7",
-      "4,8", "5,8", "6,8", "7,8",
-      "3,9", "4,9", "5,9"
-    ]);
+    const eggWalk = DAM_EGG_WALK;
+
     eggWalk.forEach((key) => {
       const [x, y] = key.split(",").map(Number);
       if (m[y] && x > 0 && x < COLS - 1 && y > 0 && y < ROWS - 1) m[y][x] = ".";
@@ -1641,7 +1645,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     player = { x: 3, y: 2, dir: "down" };
     faceSide = "right";
     closeInventory();
-    $("playStage").textContent = "護堤之下・活著的燈火";
+    $("playStage").textContent = "護堤之下";
     updateTalkButton();
     updateMapButton();
     renderHud();
@@ -1781,8 +1785,26 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     "1,11", "2,11", "3,11", "4,11", "5,11", "6,11", "7,11", "8,11", "9,11", "10,11", "11,11"
   ]);
 
+  function ensureDamEggMap() {
+    if (!inDamEgg() || !mapData.length) return;
+    if (mapData[2] && mapData[2][3] === "." && mapData[6] && mapData[6][12] === "." && mapData[5] && mapData[5][12] === ".") return;
+    const keep = player ? { x: player.x, y: player.y, dir: player.dir } : null;
+    const m = blankMap("X");
+    DAM_EGG_WALK.forEach((key) => {
+      const [x, y] = key.split(",").map(Number);
+      if (m[y] && x > 0 && x < COLS - 1 && y > 0 && y < ROWS - 1) m[y][x] = ".";
+    });
+    mapData = m;
+    npcs = [
+      { id: "elder_egg", name: "渡口長者", x: 7, y: 7, color: "#6a5848", kind: "npc" },
+      { id: "sage_egg", name: "賢者", x: 12, y: 5, color: "#4a6a58", kind: "npc" }
+    ];
+    if (keep) player = keep;
+  }
+
   function blocked(x, y) {
     if (x < 0 || y < 0 || x >= COLS || y >= ROWS) return true;
+    if (inDamEgg()) ensureDamEggMap();
     if (initialWideStage2()) {
       const key = x + "," + y;
       if (!WIDE_WALK.has(key)) return true;
@@ -1808,7 +1830,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
   }
 
   function relocateStage3TreePlayer() {
-    if (playStage !== 3 || !player) return false;
+    if (playStage !== 3 || inDamEgg() || !player) return false;
     if (player.x < 1 || player.x > 2 || player.y < 2 || player.y > 4) return false;
     let best = null, bestDist = Infinity;
     for (let y = 0; y < ROWS; y++) {
@@ -1829,7 +1851,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
 
   function move(dir) {
     if (screen !== "play" || dialogOpen || mini || invOpen) return;
-    if (relocateStage3TreePlayer()) { drawGrid(); return; }
+    if (!inDamEgg() && relocateStage3TreePlayer()) { drawGrid(); return; }
     const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
     if (!d) return;
     player.dir = dir;
@@ -2951,6 +2973,21 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
   }
 
   /* ---------- ending ---------- */
+  function lowEndingText() {
+    const f = (state && state.flags) || {};
+    const prefix = "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你守住了自身底線，未肯同流合污；";
+    if (f.metSage && f.gotDamLamp && state.desire > 10) {
+      return prefix + "雖得護堤殘燈，惜平日仍多所妥協，未能全程守住本心（須欲望值 ≤ 10 方可開啟隱藏真結局）。";
+    }
+    if (!f.metSage || !f.gotDamLamp) {
+      if (f.inDamEgg || f.visitedDamEgg || f.damLampAnsweredRight === false) {
+        return prefix + "既已入護堤之下，仍滯於聲名，尚未獲得護堤殘燈。";
+      }
+      return prefix + "然而未曾踏入護堤之下，亦未聽聞賢者『人皆有是心』之教。若日後在市集得見賢者，又於縣衙撥款修堤，或能窺見更高處的本心。";
+    }
+    return prefix + "然而未曾踏入護堤之下，亦未聽聞賢者『人皆有是心』之教。若日後在市集得見賢者，又於縣衙撥款修堤，或能窺見更高處的本心。";
+  }
+
   function endingKind(d, live) {
     const desire = typeof d === "number" ? d : (state && state.desire) || 0;
     const st = live || state;
@@ -2987,12 +3024,12 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     else if (kind === "mid") drawEndMid(ctx);
     else drawEndHigh(ctx);
     const titles = {
-      low: "低欲望　未失本心",
+      low: "低欲望　獨善其身",
       mid: "中欲望　反覆妥協，仍能回頭",
       high: "高欲望　失其本心"
     };
     const texts = {
-      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕行不義之事，即使面對攸關生死的抉擇，你仍敢於捨生取義。畫面中人雖然已經死去，身體枯槁，但面目安祥。受他幫助的人都停下，向他鞠躬，表達敬意。是的，你已經死去，但死亡只能終止你前進的腳步，並未改變你居仁由義的心。",
+      low: lowEndingText(),
       mid: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。",
       high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你失其本心，為萬鐘而不辨禮義。你富有，神情卻麻木，像失去了靈魂。宴席還在，眼睛已經不看人。"
     };
@@ -4051,7 +4088,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
 
   function drawGrid() {
     if (playStage === 3 && !inDamEgg()) syncStage3Aftermath();
-    relocateStage3TreePlayer();
+    if (!inDamEgg()) relocateStage3TreePlayer();
     const c = $("gridCanvas");
     const wrap = c.parentElement;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -4329,10 +4366,10 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
   function drawEnding() {
     const kind = endingKind(state.desire);
     const titles0 = {
-      low: "低欲望　未失本心",
+      low: "低欲望　獨善其身",
       mid: "中欲望　反覆妥協，仍能回頭",
       high: "高欲望　失其本心",
-      sage: "本心 · 賢者勿喪"
+      sage: "隱藏真結局｜本心 · 賢者勿喪"
     };
     $("endTitle").textContent = titles0[endingKind(state.desire)];
     const c = $("endCanvas");
@@ -4349,14 +4386,14 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       drawCover(ctx, im, vw, vh, 0.5, 0.4);
     }
     const titles = {
-      low: "低欲望　未失本心",
+      low: "低欲望　獨善其身",
       mid: "中欲望　反覆妥協，仍能回頭",
       high: "高欲望　失其本心",
-      sage: "本心 · 賢者勿喪"
+      sage: "隱藏真結局｜本心 · 賢者勿喪"
     };
     const texts = {
       sage: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你見過賢者，又在護堤之下答出：義之所在，不求人知。人皆有是心，你行到此處，仍未丟掉本心。",
-      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕行不義之事，即使面對攸關生死的抉擇，你仍敢於捨生取義。畫面中人雖然已經死去，身體枯槁，但面目安祥。受他幫助的人都停下，向他鞠躬，表達敬意。是的，你已經死去，但死亡只能終止你前進的腳步，並未改變你居仁由義的心。",
+      low: lowEndingText(),
       mid: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。",
       high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你失其本心，為萬鐘而不辨禮義。你富有，神情卻麻木，像失去了靈魂。宴席還在，眼睛已經不看人。"
     };
