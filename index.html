@@ -1338,7 +1338,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
   // Later stage-2 boards retain the original position.
   function stage2MerchantX() {
     const f = (state && state.flags) || {};
-    return !(f.brokeWheel || f.exchangedMed) ? 3 : 4;
+    return !f.brokeWheel ? 3 : 4;
   }
   function syncStage2Merchant() {
     if (playStage !== 2) return;
@@ -1477,7 +1477,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     if (!landscapeBoard()) return false;
     // Initial stage-2 background is the user's clean market painting: no market people.
     // Keep live 商人/藥翁/米商/酒肆/守橋人/player. The water wheel is painted, so hide its sprite.
-    const initial = !(state && state.flags && (state.flags.brokeWheel || state.flags.exchangedMed));
+    const initial = !(state && state.flags && state.flags.brokeWheel);
     if (initial) return id === "wheel";
     // Later boards paint 商人/藥翁/守橋人 — hide matching live sprites/labels to avoid doubles.
     return id === "merchant" || id === "herbal" || id === "bguard" || id === "wheel";
@@ -1537,7 +1537,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     const herbal = npcs.find((n) => n.id === "herbal");
     // Live 藥翁 on the wide opening board stands two cells up, at (6, 6).
     // Later boards paint 藥翁 at the old spot, so keep his tile at (6, 8) there.
-    if (herbal) { herbal.x = 6; herbal.y = initialWideStage2() ? 6 : 8; }
+    if (herbal) { herbal.x = 6; herbal.y = (state.flags && state.flags.brokeWheel) ? 8 : 6; }
     const merchant = npcs.find((n) => n.id === "merchant");
     if (merchant) { merchant.x = stage2MerchantX(); merchant.y = 5; }
     const rice = npcs.find((n) => n.id === "rice");
@@ -3187,6 +3187,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
 
   function drawLeftFence(ctx, T) {
     if (playStage !== 1 && playStage !== 2) return;
+    if (playStage === 2 && !(state && state.flags && state.flags.brokeWheel)) return;
     if (playStage === 2 && sageExpanded()) return;
     const post = IMG.o_fence_post;
     const railA = IMG.o_fence_rail_a;
@@ -3282,7 +3283,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
   function paintLandscapeBoard(ctx, vw, vh, dpr, im) {
     // Initial stage-2 background: the supplied wide painting, native aspect, cover the play area.
     // The previous 18×12 market sits inside that painting (uniform scale, not stretched).
-    if (im === IMG.s2_wheel_board && imgReady(im) && !(state && state.flags && (state.flags.brokeWheel || state.flags.exchangedMed))) {
+    if (im === IMG.s2_wheel_board && imgReady(im) && !(state && state.flags && state.flags.brokeWheel)) {
       return paintInitialWideBoard(ctx, vw, vh, dpr, im);
     }
     const BW = COLS * ART_TILE, BH = ROWS * ART_TILE;
@@ -3365,7 +3366,6 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     if (sageExpanded() && guardLeftBoard() && imgReady(IMG.s2_broke_empty)) return paintLandscapeBoard(ctx, vw, vh, dpr, IMG.s2_broke_empty);
     if (sageExpanded() && imgReady(IMG.s2_broke_board)) return paintLandscapeBoard(ctx, vw, vh, dpr, IMG.s2_broke_board);
     if (sageExpanded()) return paintEggPainting(ctx, vw, vh, dpr);
-    if (playStage === 2 && guardLeftBoard() && imgReady(IMG.s2_wheel_empty)) return paintLandscapeBoard(ctx, vw, vh, dpr, IMG.s2_wheel_empty);
     if (playStage === 2 && imgReady(IMG.s2_wheel_board)) return paintLandscapeBoard(ctx, vw, vh, dpr, IMG.s2_wheel_board);
     const im = IMG[stageBgKey()];
     const BW = COLS * ART_TILE, BH = ROWS * ART_TILE;
