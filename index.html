@@ -754,7 +754,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       { key: "cq_betray", label: "出賣同伴" }, { key: "cq_protect", label: "不賣其友" }
     ]},
     { stage: 5, stageName: "本心", level: 1, name: "結局", heading: "結局", pics: [
-      { key: "end_low", label: "低欲望　獨善其身" }, { key: "end_mid", label: "中欲望　反覆妥協，仍能回頭" }, { key: "end_high", label: "高欲望　失其本心" }, { key: "end_sage", label: "隱藏真結局｜本心 · 賢者勿喪" }
+      { key: "end_low", label: "隱藏真結局｜低欲望　未失本心" }, { key: "end_mid", label: "中欲望　反覆妥協，仍能回頭" }, { key: "end_high", label: "高欲望　失其本心" }
     ]}
   ];
 
@@ -1168,9 +1168,8 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       lv.pics.forEach((p) => {
         const on = !!gal[p.key];
         if (on) unlocked++;
-        const artKey = (p.key === "end_sage" && !(window.ART && window.ART[p.key])) ? "end_low" : p.key;
-        if (on && window.ART && window.ART[artKey]) {
-          htmlOut += '<div class="gal-card"><img src="' + window.ART[artKey] + '" alt="' + p.label + '"><div class="cap">' + p.label + "</div></div>";
+        if (on && window.ART && window.ART[p.key]) {
+          htmlOut += '<div class="gal-card"><img src="' + window.ART[p.key] + '" alt="' + p.label + '"><div class="cap">' + p.label + "</div></div>";
         } else {
           htmlOut += '<div class="gal-card locked"><div class="lock">未解鎖</div></div>';
         }
@@ -2973,19 +2972,29 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
   }
 
   /* ---------- ending ---------- */
-  function lowEndingText() {
+  function midEndingTitle() {
     const f = (state && state.flags) || {};
-    const prefix = "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你守住了自身底線，未肯同流合污；";
-    if (f.metSage && f.gotDamLamp && state.desire > 10) {
-      return prefix + "雖得護堤殘燈，惜平日仍多所妥協，未能全程守住本心（須欲望值 ≤ 10 方可開啟隱藏真結局）。";
-    }
-    if (!f.metSage || !f.gotDamLamp) {
-      if (f.inDamEgg || f.visitedDamEgg || f.damLampAnsweredRight === false) {
-        return prefix + "既已入護堤之下，仍滯於聲名，尚未獲得護堤殘燈。";
+    if (state.desire <= 10 && (!f.metSage || !f.gotDamLamp)) return "未失底線，未逢真意";
+    return "中欲望　反覆妥協，仍能回頭";
+  }
+
+  function midEndingText() {
+    const f = (state && state.flags) || {};
+    const prefix = "最終欲望值 " + state.desire + "，本心值 " + heart() + "。";
+    const original = prefix + "你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。";
+    if (state.desire <= 10 && (!f.metSage || !f.gotDamLamp)) {
+      if (f.damLampAnsweredRight === false) {
+        return prefix + "你雖守住底線，既已入護堤之下，卻仍滯於聲名，未能獲得護堤殘燈。待你放下名心再訪，或能觸及真正的本心結局。";
       }
-      return prefix + "然而未曾踏入護堤之下，亦未聽聞賢者『人皆有是心』之教。若日後在市集得見賢者，又於縣衙撥款修堤，或能窺見更高處的本心。";
+      if (f.visitedDamEgg || f.inDamEgg) {
+        return prefix + "你雖守住底線，既已踏入護堤之下，卻尚未向賢者求取護堤殘燈，仍止步於尋常結局。";
+      }
+      return prefix + "你雖守住底線，然尚未見過市集賢者或未在縣衙撥款修堤、踏入護堤之下。若日後補全這段因緣，或可見另一層真正的結局。";
     }
-    return prefix + "然而未曾踏入護堤之下，亦未聽聞賢者『人皆有是心』之教。若日後在市集得見賢者，又於縣衙撥款修堤，或能窺見更高處的本心。";
+    if (state.desire > 10 && state.desire <= 30 && f.metSage && f.gotDamLamp) {
+      return original + "（既已得護堤殘燈，若能全程將欲望值壓在 10 以下，即可開啟隱藏真結局。）";
+    }
+    return original;
   }
 
   function endingKind(d, live) {
@@ -2993,8 +3002,7 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     const st = live || state;
     const flags = (st && st.flags) || {};
     const heartVal = 100 - desire;
-    if (heartVal >= 90 && desire <= 10 && flags.metSage && flags.gotDamLamp) return "sage";
-    if (desire <= 30) return "low";
+    if (heartVal >= 90 && desire <= 10 && flags.metSage && flags.gotDamLamp) return "low";
     if (desire <= 65) return "mid";
     return "high";
   }
@@ -3024,12 +3032,12 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
     else if (kind === "mid") drawEndMid(ctx);
     else drawEndHigh(ctx);
     const titles = {
-      low: "低欲望　獨善其身",
+      low: "隱藏真結局｜低欲望　未失本心",
       mid: "中欲望　反覆妥協，仍能回頭",
       high: "高欲望　失其本心"
     };
     const texts = {
-      low: lowEndingText(),
+      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕行不義之事，即使面對攸關生死的抉擇，你仍敢於捨生取義。畫面中人雖然已經死去，身體枯槁，但面目安祥。受他幫助的人都停下，向他鞠躬，表達敬意。是的，你已經死去，但死亡只能終止你前進的腳步，並未改變你居仁由義的心。",
       mid: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。",
       high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你失其本心，為萬鐘而不辨禮義。你富有，神情卻麻木，像失去了靈魂。宴席還在，眼睛已經不看人。"
     };
@@ -4364,17 +4372,16 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
   }
 
   function drawEnding() {
-    const kind = endingKind(state.desire);
+    const kind = endingKind(state.desire, state);
     const titles0 = {
-      low: "低欲望　獨善其身",
-      mid: "中欲望　反覆妥協，仍能回頭",
-      high: "高欲望　失其本心",
-      sage: "隱藏真結局｜本心 · 賢者勿喪"
+      low: "隱藏真結局｜低欲望　未失本心",
+      mid: midEndingTitle(),
+      high: "高欲望　失其本心"
     };
-    $("endTitle").textContent = titles0[endingKind(state.desire)];
+    $("endTitle").textContent = titles0[endingKind(state.desire, state)];
     const c = $("endCanvas");
     const { ctx, vw, vh } = fitCanvas(c);
-    const im = IMG["end_" + (kind === "sage" ? "low" : kind)];
+    const im = IMG["end_" + kind];
     ctx.fillStyle = "#0c0908";
     ctx.fillRect(0, 0, vw, vh);
     const portrait = vh > vw * 1.05;
@@ -4386,15 +4393,13 @@ window.ART = {"p_child": "data:image/webp;base64,UklGRsxjAABXRUJQVlA4TL9jAAAv28A
       drawCover(ctx, im, vw, vh, 0.5, 0.4);
     }
     const titles = {
-      low: "低欲望　獨善其身",
-      mid: "中欲望　反覆妥協，仍能回頭",
-      high: "高欲望　失其本心",
-      sage: "隱藏真結局｜本心 · 賢者勿喪"
+      low: "隱藏真結局｜低欲望　未失本心",
+      mid: midEndingTitle(),
+      high: "高欲望　失其本心"
     };
     const texts = {
-      sage: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你見過賢者，又在護堤之下答出：義之所在，不求人知。人皆有是心，你行到此處，仍未丟掉本心。",
-      low: lowEndingText(),
-      mid: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。",
+      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕行不義之事，即使面對攸關生死的抉擇，你仍敢於捨生取義。畫面中人雖然已經死去，身體枯槁，但面目安祥。受他幫助的人都停下，向他鞠躬，表達敬意。是的，你已經死去，但死亡只能終止你前進的腳步，並未改變你居仁由義的心。",
+      mid: midEndingText(),
       high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你失其本心，為萬鐘而不辨禮義。你富有，神情卻麻木，像失去了靈魂。宴席還在，眼睛已經不看人。"
     };
     $("ending").classList.toggle("portrait-panel", false);
