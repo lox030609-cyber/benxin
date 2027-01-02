@@ -2888,7 +2888,7 @@ window.ART = {
   }
   function startRiceWork() {
     closeDialog();
-    mini = { kind: "ricework", hits: 0, need: 4, pos: 0, dir: 1, zone: 0.48, timer: null };
+    mini = { kind: "ricework", hits: 0, need: 4, pos: 0, dir: 1, zone: 0.48, width: 0.11, timer: null };
     showMini("裝米", "替米商把米裝進袋裏。橫線上的標記來回移動，進入綠色區域時按「裝米」，或按空白鍵。成功四次，便賺得一碗飯。失敗可以再試。");
   }
 
@@ -3018,7 +3018,7 @@ window.ART = {
 
   function startRepair() {
     closeDialog();
-    mini = { kind: "repair", hits: 0, need: 4, pos: 0, dir: 1, zone: 0.42, timer: null };
+    mini = { kind: "repair", hits: 0, need: 4, pos: 0, dir: 1, zone: 0.42, width: 0.11, timer: null };
     showMini("修渠", "大石卡住水車。橫線上的標記來回移動，進入綠色區域時按「用力」，或按空白鍵。成功四次，即可合力推開大石，村民便另備渡牌給你。失敗可以再試。");
   }
   function startCarry() {
@@ -3050,7 +3050,7 @@ window.ART = {
     $("dlgChoices").appendChild(cancel);
     const zone = $("miniZone");
     zone.style.left = (mini.zone * 100) + "%";
-    zone.style.width = "22%";
+    zone.style.width = ((mini.width || 0.22) * 100) + "%";
     stopMiniTimer();
     mini.timer = setInterval(stepMini, 30);
   }
@@ -3066,7 +3066,16 @@ window.ART = {
   }
   function miniTap() {
     if (!mini) return;
-    const inZone = mini.pos >= mini.zone && mini.pos <= mini.zone + 0.22;
+    const width = mini.width || 0.22;
+    const inZone = mini.pos >= mini.zone && mini.pos <= mini.zone + width;
+    if (!inZone && (mini.kind === "ricework" || mini.kind === "repair")) {
+      const kind = mini.kind;
+      mini.hits = 0;
+      stopMini();
+      if (kind === "ricework") say("裝米", "米都倒出去了，你來倒米？", () => closeDialog());
+      else say("修渠", "大家用力不均，無法推走大石。", () => closeDialog());
+      return;
+    }
     if (inZone) mini.hits += 1;
     $("dlgDelta").textContent = (inZone ? "正好。" : "偏了，再試。") + "　進度 " + mini.hits + "／" + mini.need;
     if (mini.hits >= mini.need) {
