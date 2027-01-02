@@ -866,6 +866,7 @@ window.ART = {
   let faceSide = "left";
   let choiceButtons = [];
   let mini = null;
+  let miniGhostUntil = 0;
   let started = false;
 
   const $ = (id) => document.getElementById(id);
@@ -2555,7 +2556,10 @@ window.ART = {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = (i + 1) + "．" + ch.label;
-      b.addEventListener("click", () => ch.act());
+      b.addEventListener("click", (ev) => {
+        if (Date.now() < miniGhostUntil) { ev.preventDefault(); ev.stopPropagation(); return; }
+        ch.act();
+      });
       box.appendChild(b);
     });
   }
@@ -3040,7 +3044,12 @@ window.ART = {
     b.className = "";
     b.style.cssText = "text-align:center;font:inherit;font-size:20px;color:#fff8ea;background:#2c2633;border:2px solid #8d7a58;border-radius:8px;padding:10px 12px;min-height:48px;cursor:pointer;";
     b.textContent = mini.kind === "repair" ? "用力" : mini.kind === "ricework" ? "裝米" : "穩住";
-    b.addEventListener("click", miniTap);
+    b.style.touchAction = "manipulation";
+    b.addEventListener("pointerdown", (ev) => {
+      if (ev.button != null && ev.button !== 0) return;
+      ev.preventDefault();
+      miniTap();
+    });
     $("dlgChoices").appendChild(b);
     const cancel = document.createElement("button");
     cancel.type = "button";
@@ -3064,14 +3073,28 @@ window.ART = {
     const mark = $("miniMark");
     if (mark) mark.style.left = (mini.pos * 100) + "%";
   }
+  function miniMarkInZone() {
+    const mark = $("miniMark");
+    const zone = $("miniZone");
+    if (mark && zone) {
+      const m = mark.getBoundingClientRect();
+      const z = zone.getBoundingClientRect();
+      if (m.width > 0 && z.width > 0) {
+        const mc = (m.left + m.right) / 2;
+        return mc >= z.left - 2 && mc <= z.right + 2;
+      }
+    }
+    const width = mini.width || 0.22;
+    return mini.pos >= mini.zone && mini.pos <= mini.zone + width;
+  }
   function miniTap() {
     if (!mini) return;
-    const width = mini.width || 0.22;
-    const inZone = mini.pos >= mini.zone && mini.pos <= mini.zone + width;
+    const inZone = miniMarkInZone();
     if (!inZone && (mini.kind === "ricework" || mini.kind === "repair")) {
       const kind = mini.kind;
       mini.hits = 0;
       stopMini();
+      miniGhostUntil = Date.now() + 450;
       if (kind === "ricework") say("裝米", "米都倒出去了，你來倒米？", () => closeDialog());
       else say("修渠", "大家用力不均，無法推走大石。", () => closeDialog());
       return;
@@ -3081,6 +3104,7 @@ window.ART = {
     if (mini.hits >= mini.need) {
       const kind = mini.kind;
       stopMini();
+      miniGhostUntil = Date.now() + 450;
       if (kind === "repair") {
         state.inv.token += 1;
         state.flags.pushedStone = true;
@@ -3517,7 +3541,7 @@ window.ART = {
     if (screen === "map" && k === "Escape") { show("title"); return; }
     if (screen === "ending" && k === "Escape") { show("map"); return; }
     if (screen !== "play") return;
-    if (mini && (k === " " || k === "Enter")) { miniTap(); e.preventDefault(); return; }
+    if (mini && (k === " " || k === "Enter")) { if (e.repeat) { e.preventDefault(); return; } miniTap(); e.preventDefault(); return; }
     if (dialogOpen) {
       if (k >= "1" && k <= "9") {
         const i = Number(k) - 1;
