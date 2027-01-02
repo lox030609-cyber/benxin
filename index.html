@@ -613,7 +613,7 @@
     </div>
     <div class="scene-labels">
       <span class="lab-rich">失其本心者　麻木享樂</span>
-      <span class="lab-poor">保有本心者　寧死不屈</span>
+      <span class="lab-poor">守其本心者　寧死不屈</span>
     </div>
     <div class="caption">魚，我所欲也；熊掌，亦我所欲也。</div>
   </section>
@@ -1211,7 +1211,7 @@ window.ART = {
     } else if (id === "help") {
       openInfo("說明", helpHTML());
     } else if (id === "about") {
-      openInfo("關於", "<p>遊戲名為「生死攸關：魚還是熊掌」。</p><p>孟子說：「魚，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍魚而取熊掌者也。」又說：「非獨賢者有是心也，人皆有之，賢者能勿喪耳。」</p><p>《禮記・檀弓下》記載餓者不食嗟來之食。</p><p>本遊戲透過不同選擇，看人的欲望怎樣一步步蓋過本心。</p><p>畫面為原創繪製。</p>");
+      openInfo("關於", "<p>遊戲名為「生死攸關：魚還是熊掌」。</p><p>孟子說：「魚，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍魚而取熊掌者也。」又說：「非獨賢者有是心也，人皆有之，賢者能勿喪耳。」</p><p>《禮記・檀弓下》記載餓者不食嗟來之食。</p><p>本遊戲透過不同選擇，呈現人的欲望怎樣一步步蓋過本心。</p><p>畫面為原創繪製。</p>");
     }
   }
   function galleryHTML() {
@@ -1266,12 +1266,12 @@ window.ART = {
   }
 
   function helpHTML() {
-    return "<p>按「開始遊戲」進入含五個階段的地圖。只有已解鎖的地區可以進入，過完一關才開放下一處。進行中可按「繼續遊戲」；「圖鑑」「成就」記錄本場解鎖，直至按「結束遊戲」才清空。</p>" +
-      "<p>圖鑑按四個階段、十二關卡，收錄各選擇的後果圖，有三個後果的選擇會列出三張圖；另收錄酒肆三次宴飲和三個結局，共" + galleryTotal() + "張。要在同一場遊戲裏持續遊玩，見過的圖才會解鎖，全部見過，圖鑑才會集齊。成就共二十二項，圍繞本心得失、欲望盛衰，以及選擇對人的傷害；未按「結束遊戲」前，已解鎖的圖鑑和成就都會保存。</p>" +
-      "<p>第一至第四階段中，你扮演古人，走近路邊的人或物，完成三件任務。每件任務都要完成。</p>" +
-      "<p>欲望值由 0 開始，最終結局按最終欲望值與關鍵抉擇判斷。</p>" +
-      "<p>移動：方向鍵或 WASD，也可以按畫面方向鍵。交談：空白鍵或 Enter，或按「交談」。選擇：點按鈕，或按數字 1、2、3。Esc 或「地圖」返回階段地圖。</p>" +
-      "<p>第五階段是結算畫面，無法進入。</p>";
+    return "<p>按「開始遊戲」進入標有五個階段的地圖。只有已解鎖的地區可以進入，完成一階段才開放下一處。進行中可按「繼續遊戲」；「圖鑑」「成就」記錄解鎖進度，直至按「結束遊戲」才清空。</p>" +
+      "<p>圖鑑按 4 個階段、12 個關卡收錄各選擇的後果圖（有三個後果的選擇列三張），另收錄酒肆三次宴飲及三個結局，共" + galleryTotal() + "張；成就共 22 項，圍繞本心得失、欲望消長及不同抉擇的後果。在按「結束遊戲」重置前，已解鎖的圖鑑與成就都會保留，全部見過方能集齊圖鑑。</p>" +
+      "<p>第一至第四階段中，你扮演古人，走近路旁的人物或器物，每階段均須完成全部三件任務。</p>" +
+      "<p>欲望值由 0 開始，結局按最終欲望值與關鍵抉擇判斷。</p>" +
+      "<p>移動：按鍵盤方向鍵、WASD 或畫面方向鍵。交談：按空白鍵、Enter 或「交談」。選擇：點選選項，或按數字鍵 1、2、3。返回地圖：按 Esc 或「地圖」。</p>" +
+      "<p>第五階段為結局結算畫面，完成前四階段後方會開啟，無法直接進入。</p>";
   }
 
   function openInfo(title, html) {
@@ -2659,7 +2659,7 @@ window.ART = {
       if (state.flags.damLampAnsweredRight === false) {
         return say("賢者", "本心雖動，終滯於名。今世之緣止於此，他日重來再思。");
       }
-      openDialog("賢者", "人人都說只有賢者才會為陌生人修堤；其實人皆有是心，只是行至官居一方、手握權柄之時，仍能不丟掉。若今日無人知曉你修堤，史書亦不記下你的聲名，你還願撥款否？", [
+      openDialog("賢者", "人人都說只有賢者才會為陌生人修堤；其實人皆有是心，只是許多人官居一方、手握權柄後便漸漸失卻，唯獨你仍能守住本心。若今日無人知曉你修堤，史書亦不記你的姓名，你還願撥款嗎？", [
         { label: "義之所在，不求人知，依然修築", act: () => {
           state.flags.gotDamLamp = true;
           state.flags.damLampAnsweredRight = true;
@@ -2725,11 +2725,11 @@ window.ART = {
         ]);
         return;
       }
-      if (state.flags.bearMissed) return say("死熊", "你既已見過陳嬸，這頭熊的事便錯過了。");
+      if (state.flags.bearMissed) return say("死熊", "你既已見過陳嬸，這段遭遇便錯過了。");
       if (q[1]) {
         const choice = rememberedBearChoice();
         if (choice === "bury") return say("死熊", "你看着土墳，一言不發，默默地離開。");
-        if (choice === "strip") return say("死熊", "你看着被翻得混亂的屍體，肉都被野獸咬得破爛，一言不發，心中湧出不忍。");
+        if (choice === "strip") return say("死熊", "你看着被翻得狼藉不堪的屍體，肉都被野獸咬得破爛，一言不發，心中湧出不忍。");
         if (choice === "paw") return say("死熊", "你已經得到了熊掌。");
         return say("死熊", state.flags.bearBuried ? "熊已經掩埋。你沒有取熊掌。" : "熊掌已經在你身上。");
       }
@@ -2784,7 +2784,7 @@ window.ART = {
         } });
       }
       if (hasFish && hasPaw) {
-        choices.push({ label: "交出魚，留下熊掌", hint: "魚充飢有限；熊掌日後可以換錢", act: () => {
+        choices.push({ label: "交出魚，留下熊掌", hint: "魚只能勉強充飢；熊掌日後可以換錢", act: () => {
           state.inv.fish -= 1; state.flags.gaveFish = true; state.flags.keptPaw = true; markQuest(1, 2);
           finishChoice("陳嬸", "你交出魚，把熊掌留下。陳嬸收下魚，病人仍躺着，氣息虛弱。熊掌還在你身上，可以留待換錢。", 16, "交魚留熊掌", null, "cq_thanks_food");
         } });
@@ -2970,7 +2970,7 @@ window.ART = {
       state.flags.metSage = true;
       state.flags.s2SageDone = true;
       save();
-      return say("賢者", "魚，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍魚而取熊掌者也。你在拆水車與推大石之間捨己為人，事後又把渡牌交給藥翁，讓他帶兒子去求醫。正所謂「非獨賢者有是心也，人皆有之，賢者能勿喪耳」。在你身上，我看見賢者的身影。", null, "cq_sage");
+      return say("賢者", "魚，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍魚而取熊掌者也。面對拆水車與推大石的抉擇，你選擇捨己為人，事後又把渡牌交給藥翁，讓他帶兒子去求醫。正所謂「非獨賢者有是心也，人皆有之，賢者能勿喪耳」。在你身上，我看見賢者的身影。", null, "cq_sage");
     }
     if (n.id === "wine") {
       const feasts = wineFeastCount();
@@ -3004,7 +3004,7 @@ window.ART = {
             checkStageDone();
           });
           const following = next === 3
-            ? () => say("酒肆", "事後杯盤狼藉，人影散盡，你麻木空虛。", farewell, "cq_feast_3_after")
+            ? () => say("酒肆", "事後杯盤狼藉，人影散盡，你只覺一片麻木空虛。", farewell, "cq_feast_3_after")
             : farewell;
           finishChoice("酒肆", texts[next - 1], 10, "宴飲", null, scenes[next - 1], following);
         } },
@@ -3111,7 +3111,7 @@ window.ART = {
     }
     if (n.id === "clerk") {
       if (q[1]) {
-        if (state.flags.stoleDike) return say("庫吏", "你私自扣下修堤公款，囊中雖添銀兩，堤身卻裂痕猶在。水勢驟起，堤身終於潰決，濁流吞沒屋舍田畝，下游百姓慘遭滅頂。", null, "cq_dike_stolen");
+        if (state.flags.stoleDike) return say("庫吏", "你私自扣下修堤公款，囊中雖添銀兩，堤身卻裂痕猶在。水勢驟起，堤身終究潰決，濁流吞沒屋舍田畝，下游百姓慘遭滅頂。", null, "cq_dike_stolen");
         if (state.flags.fixedDike) return say("庫吏", "你撥款修堤。新堤擋住河水，下游的人得以安穩。", null, "cq_dike_fixed");
         return say("庫吏", "庫裏這筆修堤公款，已經按你當時的處置記了。");
       }
@@ -3119,7 +3119,7 @@ window.ART = {
         { label: "私吞公款，挪作私用", hint: "得到錢，欲望值上升", act: () => {
           state.inv.money += 40; state.flags.stoleDike = true; markQuest(3, 1);
           syncStage3Aftermath();
-          finishChoice("庫吏", "你私自扣下修堤公款，囊中雖添銀兩，堤身卻裂痕猶在。水勢驟起，堤身終於潰決，濁流吞沒屋舍田畝，下游百姓慘遭滅頂。", 18, "挪用公款", null, "cq_dike_stolen");
+          finishChoice("庫吏", "你私自扣下修堤公款，囊中雖添銀兩，堤身卻裂痕猶在。水勢驟起，堤身終究潰決，濁流吞沒屋舍田畝，下游百姓慘遭滅頂。", 18, "挪用公款", null, "cq_dike_stolen");
         } },
         { label: "撥款修堤", hint: "欲望值不變", act: () => {
           state.flags.fixedDike = true; markQuest(3, 1);
@@ -3236,7 +3236,7 @@ window.ART = {
           flashStage4Hurt();
           updateStage4Vignette();
           renderHud();
-          finishChoice("耦沙群盜", "群盜奪物後本已放你離去，見你仍糾纏不休，冷笑怒道：「吾活汝弘矣，而追吾不已，跡將著焉！既為盜矣，仁將焉在？」刀光落下，你失節亦失命，倒在塵土之中。", 18, "卑辭乞憐", null, "cq_betray", () => { showEnding(); });
+          finishChoice("耦沙群盜", "群盜奪物後本已放你離去，見你仍糾纏不休，冷笑怒道：「吾活汝宏矣，而追吾不已，跡將著焉！既為盜矣，仁將焉在？」刀光落下，你失節亦失命，倒在塵土之中。", 18, "卑辭乞憐", null, "cq_betray", () => { showEnding(); });
         } }
       ]);
     }
@@ -3246,7 +3246,7 @@ window.ART = {
   function midEndingTitle() {
     const f = (state && state.flags) || {};
     const unbowed = f.stage4Unbowed || 0;
-    if (state.desire <= 10 && f.metSage && f.gotDamLamp && unbowed < 3) return "終步失節，未全本心";
+    if (state.desire <= 10 && f.metSage && f.gotDamLamp && unbowed < 3) return "終途失節，未全本心";
     if (state.desire <= 10 && (!f.metSage || !f.gotDamLamp)) return "未失底線，未逢真意";
     return "中欲望　反覆妥協，仍能回頭";
   }
@@ -3255,24 +3255,24 @@ window.ART = {
     const f = (state && state.flags) || {};
     const unbowed = f.stage4Unbowed || 0;
     const prefix = "最終欲望值 " + state.desire + "，本心值 " + heart() + "。";
-    const original = prefix + "你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。";
+    const original = prefix + "你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時為私欲折節，有時卻又不甘受辱。門裏門外，各留了一半的自己。";
     if (state.desire <= 10 && f.metSage && f.gotDamLamp && unbowed < 3) {
-      return prefix + "你歷經前三階段皆未失本心，亦取得護堤殘燈，惜於荒道終途受辱屈膝，未能以一身正氣貫徹始終。待你來日寧折不彎，方能真正抵達捨生取義之境。";
+      return prefix + "你走過前三階段，始終守住本心，亦已取得護堤殘燈；惜於荒道之中未能守住氣節，終致功虧一簣。待他日寧折不彎，方能真正踐行捨生取義之道。";
     }
     if (state.desire <= 10 && (!f.metSage || !f.gotDamLamp)) {
       if (f.damLampAnsweredRight === false) {
-        return prefix + "你雖守住底線，既已入護堤之下，卻仍滯於聲名，未能獲得護堤殘燈。待你放下名心再訪，或能觸及真正的本心結局。";
+        return prefix + "你雖守住底線，也已踏入護堤之下，卻仍滯於虛名，未能獲得護堤殘燈。待你放下名心再訪，或能得見真正的本心結局。";
       }
       if (f.visitedDamEgg || f.inDamEgg) {
-        return prefix + "你雖守住底線，既已踏入護堤之下，卻尚未向賢者求取護堤殘燈，仍止步於尋常結局。";
+        return prefix + "你雖守住底線，且已踏入護堤之下，卻未及與賢者對話、取得護堤殘燈，故仍止步於尋常結局。";
       }
-      return prefix + "你雖守住底線，然尚未遇見市集賢者，或未曾在縣衙撥款修堤、踏入護堤之下。若日後補全這段因緣，或可見另一層真正的結局。";
+      return prefix + "你雖守住底線，然尚未遇見市集賢者，或未曾在縣衙撥款修堤、踏入護堤之下。若日後補全這段因緣，或可見更深一層的真結局。";
     }
     if (state.desire > 10 && state.desire <= 65 && unbowed === 3) {
-      return original + "（荒道三關你始終未辱，晚節雖剛，惜前路妥協已多；若能全程保持欲望值不高於 10 並尋齊賢者與殘燈，即可開啟隱藏真結局。）";
+      return original + "（荒道三關你始終未屈，晚節雖剛，惜前路妥協已多；若結局時欲望值不高於 10，且得見賢者並取得殘燈，即可開啟隱藏真結局。）";
     }
     if (state.desire > 10 && state.desire <= 30 && f.metSage && f.gotDamLamp && unbowed < 3) {
-      return original + "（既已得護堤殘燈，若能全程保持欲望值不高於 10 並於荒道守住三關不辱，即可開啟隱藏真結局。）";
+      return original + "（既已得護堤殘燈，若結局時欲望值不高於 10，並於荒道三關皆不屈節，即可開啟隱藏真結局。）";
     }
     return original;
   }
@@ -3317,8 +3317,8 @@ window.ART = {
       high: "高欲望　失其本心"
     };
     const texts = {
-      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕行不義之事，即使面對攸關生死的抉擇，你仍敢於捨生取義。你雖已氣絕身死，形銷骨立，面目卻安詳如昔。曾受你相助的百姓紛紛停下腳步，向你深深鞠躬以示敬意。是的，你已經死去，但死亡只能終止你前進的腳步，並未改變你居仁由義的心。",
-      mid: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時不義，有時不願受辱。門裏門外，各留了一半的自己。",
+      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你始終未失本心，不為不義所屈；即使面對生死關頭，仍敢於捨生取義。你雖已氣絕身死、形銷骨立，面容卻安詳如昔。曾受你相助的百姓紛紛駐足，向你深深一揖，以示敬意。身軀雖亡，志節不滅；死亡只能截斷前路，卻改不了你居仁由義的心。",
+      mid: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你反覆妥協，最終仍能回頭，但已付出代價。你是普通人，有時為私欲折節，有時卻又不甘受辱。門裏門外，各留了一半的自己。",
       high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你失其本心，為萬鐘而不辨禮義。你富有，神情卻麻木，像失去了靈魂。宴席還在，眼睛已經不看人。"
     };
     const panel = vh > vw * 1.05 && kind !== "high";
@@ -4748,9 +4748,9 @@ window.ART = {
       high: "高欲望　失其本心"
     };
     const texts = {
-      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你未失本心，拒絕行不義之事，即使面對攸關生死的抉擇，你仍敢於捨生取義。你雖已氣絕身死，形銷骨立，面目卻安詳如昔。曾受你相助的百姓紛紛停下腳步，向你深深鞠躬以示敬意。是的，你已經死去，但死亡只能終止你前進的腳步，並未改變你居仁由義的心。",
+      low: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你始終未失本心，不為不義所屈；即使面對生死關頭，仍敢於捨生取義。你雖已氣絕身死、形銷骨立，面容卻安詳如昔。曾受你相助的百姓紛紛駐足，向你深深一揖，以示敬意。身軀雖亡，志節不滅；死亡只能截斷前路，卻改不了你居仁由義的心。",
       mid: midEndingText(),
-      high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你失其本心，為萬鐘而不辨禮義。你以為屈膝交出本心便能苟全性命、保住富貴，終究只剩沒有靈魂的空殼宴席。宴席還在，眼睛已經不看人。"
+      high: "最終欲望值 " + state.desire + "，本心值 " + heart() + "。你已失卻本心，為萬鐘而不辨禮義。你以為屈膝退讓，便能苟全性命、保住富貴，終究只餘滿桌浮華，與一具沒有靈魂的空殼。宴席仍在，你的目光卻早已不再看人。"
     };
     $("ending").classList.toggle("portrait-panel", false);
     $("ending").classList.toggle("portrait-fill", portrait);
