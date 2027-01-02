@@ -1705,8 +1705,9 @@ window.ART = {
   }
   function s4HatIntroLine() {
     const f = (state && state.flags) || {};
-    if (f.openedGranary) return "開倉賑災，觸怒上官。烏紗落地，身無長物，獨步荒道。";
-    if (f.stoleDike || f.liedGranary) return "貪墨敗露，倉皇脫帽避禍，遁入荒道。";
+    const corrupt = !!(f.stoleDike || f.acceptedBribe);
+    if (corrupt) return "貪墨敗露，倉皇脫帽避禍，遁入荒道。";
+    if (f.liedGranary) return "謊報不賑，東窗事發。脫帽避禍，遁入荒道。";
     return "開倉賑災，觸怒上官。烏紗落地，身無長物，獨步荒道。";
   }
   function closeS4Intro() {
@@ -3194,10 +3195,12 @@ window.ART = {
         if (state.flags.stood) return say("巡道官差", "你挺直脊背，不肯屈膝認罪。木杖落下，身上劇痛。", null, "cq_stand");
         return say("巡道官差", "跪或不跪，你當時已經決定了。");
       }
-      const corrupt = !!(state.flags.stoleDike || state.flags.liedGranary);
+      const corrupt = !!(state.flags.stoleDike || state.flags.acceptedBribe);
       const openLine = corrupt
-        ? "官差厲聲喝道：「貪墨事發，速速跪下，交出贓銀畫押認罪，尚可免你一頓皮肉之苦！」"
-        : "官差冷笑一聲：「上官有令，速速跪下，交出你私吞的公款並畫押認罪，方可免受皮肉之苦！」";
+        ? "官差厲聲喝道：「貪墨事發，證據確鑿！速速跪下，交出贓銀畫押認罪，尚可免你一頓皮肉之苦！」"
+        : state.flags.liedGranary
+          ? "官差厲聲喝道：「你謊報平安、閉倉不賑，致使災民流離失所！速速跪下畫押認罪，尚可免你一頓皮肉之苦！」"
+          : "官差冷笑一聲：「上官有令，稱你貪墨公款。速速跪下畫押認罪，方可免受皮肉之苦！」";
       openDialog("巡道官差", openLine, [
         { label: "下跪認罪", hint: "生命值不變，欲望值上升", act: () => {
           state.flags.knelt = true; markQuest(4, 1);
@@ -3217,7 +3220,7 @@ window.ART = {
       if (stage4EggReady() && !state.flags.gotBambooHat) return say("耦沙群盜", "前路燈影搖曳，有位百姓正候在道旁似有要事相告，且先上前一敘。");
       if (q[2]) {
         if (state.flags.betrayedFriend) return say("耦沙群盜", "刀光落下，你失節亦失命，倒在塵土之中。", null, "cq_betray");
-        if (state.flags.protectedFriend) return say("耦沙群盜", "你氣絕於荒道之上，面目卻依舊安詳。", null, "cq_protect");
+        if (state.flags.protectedFriend) return say("耦沙群盜", "你氣絕於荒道之上，面容卻依舊安詳。", null, "cq_protect");
         return say("耦沙群盜", "荒道盡頭這一劫，你已經作過選擇。");
       }
       openDialog("耦沙群盜", "荒道盡頭，耦沙群盜持刃攔路，盡奪你的行囊與僅餘衣物。", [
@@ -3228,7 +3231,7 @@ window.ART = {
           flashStage4Hurt();
           updateStage4Vignette();
           renderHud();
-          finishChoice("耦沙群盜", "群盜見你毫無憂吝之色，追上盤問。你答道：「君子不以所養害所養。」群盜相顧駭然，低語道：「此人如此賢明，若往見上邦，必困我輩，不如除之。」他們回身追殺而來，你氣絕於荒道之上，面目卻依舊安詳。", 0, "從容捨財", null, "cq_protect", () => { showEnding(); });
+          finishChoice("耦沙群盜", "群盜見你毫無憂吝之色，追上盤問。你答道：「君子不以所以養害所養。」群盜相顧駭然，低語道：「此人如此賢明，若往見上邦，必困我輩，不如除之。」他們回身追殺而來，你氣絕於荒道之上，面容卻依舊安詳。", 0, "從容捨財", null, "cq_protect", () => { showEnding(); });
         } },
         { label: "不甘盡失，追上前卑辭乞還財物", hint: "燕人弟之道｜失節亦失命", act: () => {
           state.flags.betrayedFriend = true; markQuest(4, 2);
