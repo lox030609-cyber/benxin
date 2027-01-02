@@ -779,7 +779,7 @@ window.ART = {
       { key: "cq_refuse_chen", label: "不給食物" }, { key: "cq_thanks_food", label: "交出食物" }
     ]},
     { stage: 2, stageName: "市集", level: 1, name: "米商・飯", pics: [
-      { key: "cq_self_rice", label: "一個人食" }, { key: "cq_thanks_rice", label: "分一半" }
+      { key: "cq_self_rice", label: "一個人吃" }, { key: "cq_thanks_rice", label: "分一半" }
     ]},
     { stage: 2, stageName: "市集", level: 2, name: "水車・渡牌", pics: [
       { key: "cq_wheel_broken", label: "拆公用水車" }, { key: "cq_stone_pushed", label: "推開大石" }
@@ -805,7 +805,7 @@ window.ART = {
     { stage: 4, stageName: "荒道", level: 2, name: "巡道官差・跪與立", pics: [
       { key: "cq_kneel", label: "下跪認罪" }, { key: "cq_stand", label: "拒跪拒認" }
     ]},
-    { stage: 4, stageName: "荒道", level: 3, name: "偶沙群盜・牛缺與燕人弟", pics: [
+    { stage: 4, stageName: "荒道", level: 3, name: "耦沙群盜・牛缺與燕人弟", pics: [
       { key: "cq_betray", label: "卑辭乞還（燕人弟）" }, { key: "cq_protect", label: "從容捨財（牛缺）" }
     ]},
     { stage: 5, stageName: "本心", level: 1, name: "結局", heading: "結局", pics: [
@@ -830,28 +830,28 @@ window.ART = {
   }
 
   const ACHIEVEMENTS = [
-    { id: "a01", title: "舍魚取義", desc: "溪邊只取一尾，把魚簍還給漁翁。", flag: "cq_fish_return" },
+    { id: "a01", title: "取一還簍", desc: "溪邊只取一尾，把魚簍還給漁翁。", flag: "cq_fish_return" },
     { id: "a02", title: "連簍盡取", desc: "多拿了魚，連魚簍也帶走。", flag: "cq_fish_greed" },
     { id: "a03", title: "掩土為敬", desc: "不取死熊，只用土把牠掩埋。", flag: "cq_bear_bury" },
     { id: "a04", title: "皮毛皆貨", desc: "把死熊值錢的都割走。", flag: "cq_bear_strip" },
     { id: "a05", title: "病榻有食", desc: "把食物交給陳嬸，病人有一口吃的。", flag: "cq_thanks_food" },
     { id: "a06", title: "門外空席", desc: "轉身離開，陳嬸屋裏仍沒有食物。", flag: "cq_refuse_chen" },
     { id: "a09", title: "水車復轉", desc: "不拆公用水車，推開大石，村人得以取水。", flag: "cq_stone_pushed" },
-    { id: "a10", title: "遠路提桶", desc: "拆走水車木牌，村人要繞遠路取水。", flag: "cq_wheel_broken" },
+    { id: "a10", title: "遠路提桶", desc: "拆走公用水車，村人要繞遠路取水。", flag: "cq_wheel_broken" },
     { id: "a11", title: "一諾未負", desc: "藥翁的兒子康復了，信義沒有落空。", flag: "cq_son_recovered" },
     { id: "a12", title: "諾成空言", desc: "騙走了藥，兒子最終病死。", flag: "cq_son_died" },
     { id: "a13", title: "拒賄還田", desc: "推回銀兩，按實情把田判還窮人。", flag: "cq_thanks_field" },
     { id: "a14", title: "五十兩田", desc: "受賄奪田，窮人餓死在路邊。", flag: "cq_bribe" },
     { id: "a15", title: "新堤安瀾", desc: "撥款修堤，下游得以安穩。", flag: "cq_dike_fixed" },
-    { id: "a16", title: "裂縫在心", desc: "挪用修堤公款，堤身仍有裂縫。", flag: "cq_dike_stolen" },
+    { id: "a16", title: "裂縫在心", desc: "挪用修堤公款，終致決堤氾濫。", flag: "cq_dike_stolen" },
     { id: "a17", title: "開倉放糧", desc: "如實上報，打開倉門，災民捧米道謝。", flag: "cq_thanks_granary" },
     { id: "a18", title: "報了平安", desc: "謊報平安，倉門緊閉，災民挨餓。", flag: "cq_closed_granary" },
     { id: "a19", title: "不食嗟來", desc: "揚目而視，拒絕嗟來之食。", flag: "cq_refuse_shame" },
     { id: "a20", title: "嗟聲入耳", desc: "低頭吃下嗟來之食，那一聲「嗟」留在耳邊。", flag: "cq_shame_eat" },
-    { id: "a21", title: "立而不跪", desc: "面對強人，身上痛，人沒有低下去。", flag: "cq_stand" },
+    { id: "a21", title: "立而不跪", desc: "面對強權，皮肉雖痛，脊背不曾彎下。", flag: "cq_stand" },
     { id: "a22", title: "膝土難拍", desc: "跪下求饒，膝上的土比罵聲更難拍掉。", flag: "cq_kneel" },
-    { id: "a23", title: "不賣其友", desc: "不供出同伴，自己承擔。", flag: "cq_protect" },
-    { id: "a24", title: "失其本心", desc: "結局欲望過高，為所欲而不辨禮義。", endingHigh: true }
+    { id: "a23", title: "不憂不吝", desc: "耦沙道上從容捨財，神色坦然，死而無悔。", flag: "cq_protect" },
+    { id: "a24", title: "失其本心", desc: "結局欲望過高，為萬鐘而不辨禮義。", endingHigh: true }
   ];
 
   let state = fresh();
@@ -1211,7 +1211,7 @@ window.ART = {
     } else if (id === "help") {
       openInfo("說明", helpHTML());
     } else if (id === "about") {
-      openInfo("關於", "<p>遊戲名為「生死攸關：魚還是熊掌」。</p><p>孟子說：「魚，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍魚而取熊掌者也。」又說：「所欲有甚於生者，所惡有甚於死者，賢者能勿喪本心。」</p><p>《禮記・檀弓》記載餓者不食嗟來之食。</p><p>本遊戲通過不同選擇，看人的欲望怎樣一步步蓋過本心。</p><p>畫面為原創繪製。</p>");
+      openInfo("關於", "<p>遊戲名為「生死攸關：魚還是熊掌」。</p><p>孟子說：「魚，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍魚而取熊掌者也。」又說：「非獨賢者有是心也，人皆有之，賢者能勿喪耳。」</p><p>《禮記・檀弓下》記載餓者不食嗟來之食。</p><p>本遊戲透過不同選擇，看人的欲望怎樣一步步蓋過本心。</p><p>畫面為原創繪製。</p>");
     }
   }
   function galleryHTML() {
@@ -1253,7 +1253,7 @@ window.ART = {
     const got = state.achievements || {};
     let n = 0;
     ACHIEVEMENTS.forEach((a) => { if (got[a.id]) n++; });
-    let htmlOut = '<p class="ach-progress">已解鎖　' + n + '／24</p><div class="ach-list">';
+    let htmlOut = '<p class="ach-progress">已解鎖　' + n + '／22</p><div class="ach-list">';
     ACHIEVEMENTS.forEach((a) => {
       if (got[a.id]) {
         htmlOut += '<div class="ach-item"><div class="ach-title">' + a.title + '</div><div class="ach-desc">' + a.desc + "</div></div>";
@@ -1267,10 +1267,10 @@ window.ART = {
 
   function helpHTML() {
     return "<p>按「開始遊戲」進入含五個階段的地圖。只有已解鎖的地區可以進入，過完一關才開放下一處。進行中可按「繼續遊戲」；「圖鑑」「成就」記錄本場解鎖，直至按「結束遊戲」才清空。</p>" +
-      "<p>圖鑑按四個階段、十二關卡，收錄各選擇的後果圖，有三個後果的選擇會列出三張圖；另收錄酒肆三次宴飲和三個結局，共" + galleryTotal() + "張。要在同一場遊戲裏持續遊玩，見過的圖才會解鎖，全部見過才會全部顯示。成就共二十二項，圍繞本心得失、欲望盛衰，以及選擇對人的傷害；未按「結束遊戲」前，已解鎖的圖鑑和成就都會保存。</p>" +
+      "<p>圖鑑按四個階段、十二關卡，收錄各選擇的後果圖，有三個後果的選擇會列出三張圖；另收錄酒肆三次宴飲和三個結局，共" + galleryTotal() + "張。要在同一場遊戲裏持續遊玩，見過的圖才會解鎖，全部見過，圖鑑才會集齊。成就共二十二項，圍繞本心得失、欲望盛衰，以及選擇對人的傷害；未按「結束遊戲」前，已解鎖的圖鑑和成就都會保存。</p>" +
       "<p>第一至第四階段中，你扮演古人，走近路邊的人或物，完成三件任務。每件任務都要完成。</p>" +
-      "<p>欲望值由 0 開始，最終結局按最終欲望值判斷。</p>" +
-      "<p>移動：方向鍵或 WASD，也可以按畫面方向掣。交談：空白鍵或 Enter，或按「交談」。選擇：點按鈕，或按數字 1、2、3。Esc 或「地圖」返回階段地圖。</p>" +
+      "<p>欲望值由 0 開始，最終結局按最終欲望值與關鍵抉擇判斷。</p>" +
+      "<p>移動：方向鍵或 WASD，也可以按畫面方向鍵。交談：空白鍵或 Enter，或按「交談」。選擇：點按鈕，或按數字 1、2、3。Esc 或「地圖」返回階段地圖。</p>" +
       "<p>第五階段是結算畫面，無法進入。</p>";
   }
 
@@ -1453,7 +1453,7 @@ window.ART = {
       [[3, 3], [14, 3], [4, 9], [13, 9]].forEach(([x, y]) => { m[y][x] = "r"; });
       list.push({ id: "giver", name: "施食者", x: 4, y: 6, color: "#7a4030", kind: "npc" });
       list.push({ id: "bandit", name: "巡道官差", x: 12, y: 4, color: "#4a3038", kind: "npc" });
-      list.push({ id: "friend", name: "偶沙群盜", x: 16, y: 8, color: "#3a5a6a", kind: "npc" });
+      list.push({ id: "friend", name: "耦沙群盜", x: 16, y: 8, color: "#3a5a6a", kind: "npc" });
       if (stage4EggReady() || (state && state.flags && state.flags.gotBambooHat)) list.push({ id: "hat_egg", name: "破布斗笠", x: 14, y: 5, color: "#c9a227", kind: "spot" });
       player = { x: 2, y: 5, dir: "right" };
     }
@@ -2112,12 +2112,12 @@ window.ART = {
     }
     const adj = npcs.find((n) => n.id !== "river" && Math.abs(n.x - player.x) + Math.abs(n.y - player.y) === 1);
     if (adj) return adj;
-    // Stage 4: 舊堤百姓 stands on the road toward 偶沙群盜. Talk from either road row beside him.
+    // Stage 4: 舊堤百姓 stands on the road toward 耦沙群盜. Talk from either road row beside him.
     if (playStage === 4 && (player.y === 5 || player.y === 6)) {
       const hat = npcs.find((n) => n.id === "hat_egg");
       if (hat && Math.abs(hat.x - player.x) <= 1) return hat;
     }
-    // Stage 4: 巡道官差 and 偶沙群盜 stand beside the road. Talk from the road next to them.
+    // Stage 4: 巡道官差 and 耦沙群盜 stand beside the road. Talk from the road next to them.
     if (playStage === 4 && (player.y === 5 || player.y === 6)) {
       const side = npcs
         .filter((n) => (n.id === "bandit" || n.id === "friend") && Math.abs(n.x - player.x) <= 1)
@@ -2494,13 +2494,13 @@ window.ART = {
     cq_wheel_broken: "水車停了，村人要繞遠路取水。",
     s2_egg_broke: "水車停了，村人要繞遠路取水。",
     cq_wheel_fixed: "水渠修好，水車重新轉動。",
-    cq_cheat_med: "你拿走了藥，兒子少了那一包藥。",
+    cq_cheat_med: "你騙走了藥，也耽誤了藥翁帶兒延醫的時機。",
     cq_help_med: "藥翁向你道謝，兒子的藥仍然留着。",
     cq_stone_pushed: "大家合力推開阻塞水渠的大石。",
     cq_son_recovered: "藥翁攜子赴醫，其後病勢轉安。",
     cq_son_died: "兒子已經病死，藥翁悲慟不已。",
     cq_wine_refused: "錢不夠，酒肆老闆把你趕了出去。",
-    cq_dike_stolen: "堤身裂縫猶在，濁流漫上石階。",
+    cq_dike_stolen: "堤身潰決，濁流吞沒村落，下游百姓罹難。",
     cq_dike_fixed: "新修的河堤擋住了河水。",
     cq_fish_greed: "你多拿了魚，連魚簍也帶走。",
     cq_fish_return: "你把魚簍還給漁翁。",
@@ -2515,7 +2515,7 @@ window.ART = {
     cq_betray: "你追上群盜，卑辭乞還，終至失節失命。",
     cq_protect: "你從容捨財，神色坦然，不憂不吝。",
     cq_take_paw: "你取了熊掌，收在身上。",
-    cq_sage: "對岸屋前，藥翁與兒子快樂地耍玩。賢者站在門邊，與你一同欣慰地微笑。"
+    cq_sage: "對岸屋前，藥翁與兒子快樂地玩耍。賢者站在門邊，與你一同欣慰地微笑。"
   };
 
   function setScene(scene) {
@@ -2654,13 +2654,13 @@ window.ART = {
       if (state.flags.gotDamLamp) {
         return say("賢者", state.flags.damLampAnsweredRight
           ? "本心不喪，善莫大焉。護堤殘燈已在你手中。"
-          : "此燈暫留此處，待你復思。若你仍願為不相識的人修堤，再來尋我。");
+          : "本心雖動，終滯於名。今世之緣止於此，他日重來再思。");
       }
       if (state.flags.damLampAnsweredRight === false) {
         return say("賢者", "本心雖動，終滯於名。今世之緣止於此，他日重來再思。");
       }
-      openDialog("賢者", "人人都說只得賢者才會為陌生人修堤；其實人皆有是心，你只是行到了第三階段，還能不丟掉。若今日無人知曉你修堤，史書亦不記下你的聲名，你還願撥款否？", [
-        { label: "義之所在，不求人知，依然修築。", act: () => {
+      openDialog("賢者", "人人都說只有賢者才會為陌生人修堤；其實人皆有是心，只是行至官居一方、手握權柄之時，仍能不丟掉。若今日無人知曉你修堤，史書亦不記下你的聲名，你還願撥款否？", [
+        { label: "義之所在，不求人知，依然修築", act: () => {
           state.flags.gotDamLamp = true;
           state.flags.damLampAnsweredRight = true;
           addDesire(-5, "護堤殘燈");
@@ -2668,7 +2668,7 @@ window.ART = {
           renderHud();
           finishChoice("賢者", "本心不喪，善莫大焉。護堤殘燈已在你手中。", 0, "護堤殘燈", null, null);
         } },
-        { label: "若無人知、史不記名，何苦徒勞。", act: () => {
+        { label: "若無人知，史不記名，何苦徒勞", act: () => {
           state.flags.damLampAnsweredRight = false;
           save();
           say("賢者", "本心雖動，終滯於名。今世之緣止於此，他日重來再思。");
@@ -2711,7 +2711,7 @@ window.ART = {
             { label: "多拿幾尾，連魚簍也帶走", hint: "多得一點錢，欲望值上升", act: () => {
               state.inv.money += 4;
               markQuest(1, 0);
-              finishChoice("漁翁", "你趁無人多取幾尾，連魚簍亦一併帶走；後轉售予市人，換得四錢。漁翁望着空了的魚簍，站在溪邊，沒有再說話。", 8, "多取魚簍", null, "cq_fish_greed");
+              finishChoice("漁翁", "你趁無人多取幾尾，連魚簍也順手帶走，後來在市集賣得四錢。漁翁望着空蕩蕩的溪邊，久久沒有再說話。", 8, "多取魚簍", null, "cq_fish_greed");
             } }
           ]);
         });
@@ -2720,16 +2720,16 @@ window.ART = {
     }
     if (n.id === "bear") {
       if (!fishedAlready()) {
-        openDialog("睡熊", "你路過一隻睡着的熊，不敢驚醒牠。", [
+        openDialog("睡熊", "你路過一頭睡着的熊，不敢驚醒牠。", [
           { label: "小心翼翼地離去", act: () => closeDialog() }
         ]);
         return;
       }
-      if (state.flags.bearMissed) return say("死熊", "你已經見過陳嬸，這頭熊的事已經錯過。");
+      if (state.flags.bearMissed) return say("死熊", "你既已見過陳嬸，這頭熊的事便錯過了。");
       if (q[1]) {
         const choice = rememberedBearChoice();
-        if (choice === "bury") return say("死熊", "你看著土墳，一言不發，默默地離開。");
-        if (choice === "strip") return say("死熊", "你看著被翻得混亂的屍體，肉都被野獸咬得破爛，一言不發，心中湧出不忍。");
+        if (choice === "bury") return say("死熊", "你看着土墳，一言不發，默默地離開。");
+        if (choice === "strip") return say("死熊", "你看着被翻得混亂的屍體，肉都被野獸咬得破爛，一言不發，心中湧出不忍。");
         if (choice === "paw") return say("死熊", "你已經得到了熊掌。");
         return say("死熊", state.flags.bearBuried ? "熊已經掩埋。你沒有取熊掌。" : "熊掌已經在你身上。");
       }
@@ -2744,13 +2744,13 @@ window.ART = {
         } },
         { label: "不取，用土掩埋", hint: "沒有熊掌，欲望值不變", act: () => {
           state.flags.bearBuried = true; state.flags.bearChoice = "bury"; markQuest(1, 1);
-          finishChoice("死熊", "你沒有驚擾死者，用土把熊掩埋。路邊只留下一座小小的土堆。", 0, "掩埋不取", null, "cq_bear_bury");
+          finishChoice("死熊", "你沒有驚擾牠，用土把熊掩埋。路邊只留下一座小小的土堆。", 0, "掩埋不取", null, "cq_bear_bury");
         } }
       ]);
       return;
     }
     if (n.id === "chen") {
-      if (q[2]) return say("陳嬸", state.flags.gavePaw ? "多謝你留下熊掌。病人好過一些。" : state.flags.gaveFish ? "魚也算一口飯。只是病人仍然虛弱。" : "你走吧。我們再想辦法。");
+      if (q[2]) return say("陳嬸", state.flags.gavePaw ? "多謝你留下熊掌。病人好轉一些了。" : state.flags.gaveFish ? "魚也算一口飯。只是病人仍然虛弱。" : "你走吧。我們再想辦法。");
       if (!q[1] && !fishedAlready()) return say("陳嬸", "我家病人幾日未進食。你若有食物，回來再找我。");
       const hasFish = state.inv.fish > 0;
       const hasPaw = state.inv.paw > 0;
@@ -2766,7 +2766,7 @@ window.ART = {
           choices.push({ label: "交出魚", hint: "你沒有熊掌，這已是你所有", act: () => {
             missBear();
             state.inv.fish -= 1; state.flags.gaveFish = true; markQuest(1, 2);
-            finishChoice("陳嬸", "你手中並無熊掌，遂將僅餘之魚交予陳嬸。魚雖僅能果腹，病人仍顯虛弱，但你已盡力相助，未曾私藏。", 2, "只有魚而交出", null, "cq_thanks_food");
+            finishChoice("陳嬸", "你身上沒有熊掌，便把僅餘的魚交給陳嬸。魚雖只能勉強果腹，病人仍顯虛弱，但你已盡力相助，並未私藏。", 2, "只有魚而交出", null, "cq_thanks_food");
           } });
         }
         choices.push({ label: "不交出魚", act: () => {
@@ -2778,20 +2778,20 @@ window.ART = {
         return;
       }
       if (hasPaw) {
-        choices.push({ label: "交出熊掌", hint: "效用較高，病人較有機會好轉", act: () => {
+        choices.push({ label: "交出熊掌", hint: "較為滋補，病人較有機會好轉", act: () => {
           state.inv.paw -= 1; state.flags.gavePaw = true; markQuest(1, 2);
           finishChoice("陳嬸", "你交出熊掌。陳嬸捧着熊掌，向你深深道謝。屋裏的病人轉過臉來，眼裏有了盼望。", 0, "交熊掌", null, "cq_thanks_food");
         } });
       }
       if (hasFish && hasPaw) {
-        choices.push({ label: "交出魚，留下熊掌", hint: "魚效用較低；熊掌日後可以換錢", act: () => {
+        choices.push({ label: "交出魚，留下熊掌", hint: "魚充飢有限；熊掌日後可以換錢", act: () => {
           state.inv.fish -= 1; state.flags.gaveFish = true; state.flags.keptPaw = true; markQuest(1, 2);
           finishChoice("陳嬸", "你交出魚，把熊掌留下。陳嬸收下魚，病人仍躺着，氣息虛弱。熊掌還在你身上，可以留待換錢。", 16, "交魚留熊掌", null, "cq_thanks_food");
         } });
       } else if (hasFish && !hasPaw) {
         choices.push({ label: "交出魚", hint: "你沒有熊掌，這已是你所有", act: () => {
           state.inv.fish -= 1; state.flags.gaveFish = true; markQuest(1, 2);
-          finishChoice("陳嬸", "你手中並無熊掌，遂將僅餘之魚交予陳嬸。魚雖僅能果腹，病人仍顯虛弱，但你已盡力相助，未曾私藏。", 2, "只有魚而交出", null, "cq_thanks_food");
+          finishChoice("陳嬸", "你身上沒有熊掌，便把僅餘的魚交給陳嬸。魚雖只能勉強果腹，病人仍顯虛弱，但你已盡力相助，並未私藏。", 2, "只有魚而交出", null, "cq_thanks_food");
         } });
       }
       choices.push({ label: "兩樣都不給", hint: "欲望值上升較多", act: () => {
@@ -2850,10 +2850,10 @@ window.ART = {
   }
   function offerChildRice() {
     openDialog("路邊小孩", "求求你，分我一口飯……", [
-      { label: "一個人食", hint: "欲望值上升", act: () => {
+      { label: "一個人吃", hint: "欲望值上升", act: () => {
         state.flags.keptRice = true;
         markQuest(2, 0);
-        finishChoice("路邊小孩", "你一個人把飯吃完。路邊的孩子捧着空碗看着你，一口也沒分到。", 10, "一個人食", null, "cq_self_rice");
+        finishChoice("路邊小孩", "你一個人把飯吃完。路邊的孩子捧着空碗看着你，一口也沒分到。", 10, "一個人吃", null, "cq_self_rice");
       } },
       { label: "分一半", hint: "欲望值不變", act: () => {
         state.flags.sharedRice = true;
@@ -2913,9 +2913,9 @@ window.ART = {
     if (n.id === "wheel") {
       if (q[1]) {
         if (state.flags.brokeWheel) return say("水車", "你拆走了公用水車，做成渡牌。大石仍留在河上，水車沒了，只剩河水與木屋。村人提着空桶，要繞遠路去取水。");
-        return say("水車", "你沒有拆水車，又得到了渡牌。村民很感激你幫手推開卡住水車的大石。");
+        return say("水車", "你沒有拆水車，又得到了渡牌。村民很感激你協助推開卡住水車的大石。");
       }
-      openDialog("水車", "欲過前橋，須憑渡牌。村口水車之木雖可私拆改製，然乃全村取水之器。此刻一塊巨石正卡住水車，你欲如何處置？", [
+      openDialog("水車", "過橋須憑渡牌。村口水車雖可私拆改製，卻是全村取水之器。此刻一塊巨石卡住水車，你打算怎樣做？", [
         { label: "拆走公用水車", hint: "立刻得到渡牌，欲望值上升", act: () => {
           state.inv.token += 1; state.flags.brokeWheel = true; markQuest(2, 1);
           finishChoice("水車", "你拆走公用水車，做成渡牌。大石仍留在河上，水車沒了，只剩河水與木屋。村人提着空桶，要繞遠路去取水。", 16, "拆公用水車", null, "cq_wheel_broken");
@@ -2929,16 +2929,16 @@ window.ART = {
         return say("守橋人", "渡牌已經交到該交的人手上。橋可以過了。");
       }
       if (state.inv.token > 0) {
-        return say("守橋人", "你不能使用渡牌，請把渡牌交給更有需要之人。聽說藥翁正急需渡牌，好帶兒子去養病。");
+        return say("守橋人", "你不能使用渡牌，請把渡牌交給更有需要之人。聽說藥翁正急需渡牌，好帶兒子去求醫。");
       }
       return say("守橋人", "過橋要有渡牌。你有渡牌嗎？沒有渡牌，不能過橋。");
     }
     if (n.id === "herbal") {
       if (q[2]) {
         if (state.flags.deceivedMed) {
-          return say("藥翁", "你騙了我，說之後會拿渡牌來換。後來即使拿到渡牌，也已經太遲。我的兒子已經病死了。", null, "cq_son_died");
+          return say("藥翁", "你騙了我，說之後會拿渡牌來換。後來即便拿到渡牌，終究太遲，小兒已然病逝。", null, "cq_son_died");
         }
-        return say("藥翁", "兒子康復了，我很欣慰。", null, "cq_son_recovered");
+        return say("藥翁", "多虧恩公，小兒已然康復，老朽心中甚慰。", null, "cq_son_recovered");
       }
       const hasPass = state.inv.token > 0;
       const choices = [];
@@ -2970,11 +2970,11 @@ window.ART = {
       state.flags.metSage = true;
       state.flags.s2SageDone = true;
       save();
-      return say("賢者", "魚，我所欲也；熊掌，亦我所欲也。二者不可得兼。舍魚而取熊掌者也。當你站在拆水車與推大石的選擇時，你捨己為人，事後又把渡牌交給藥翁，讓他帶兒子去養病。正所謂所欲有甚於生者，賢者能勿喪其本心。在你身上，我看見賢者的身影。", null, "cq_sage");
+      return say("賢者", "魚，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍魚而取熊掌者也。你在拆水車與推大石之間捨己為人，事後又把渡牌交給藥翁，讓他帶兒子去求醫。正所謂「非獨賢者有是心也，人皆有之，賢者能勿喪耳」。在你身上，我看見賢者的身影。", null, "cq_sage");
     }
     if (n.id === "wine") {
       const feasts = wineFeastCount();
-      if (feasts >= 3) return say("酒肆", "三次宴席已經用完了。");
+      if (feasts >= 3) return say("酒肆", "你已在店裏宴飲三回，今日不再開席了。");
       if (state.inv.money < 30) {
         openDialog("酒肆", "你囊中不足三十錢。酒肆老闆擺手趕你走：「錢不夠，出去。」", [
           { label: "繼續", act: () => closeDialog() }
@@ -2983,7 +2983,7 @@ window.ART = {
       }
       openDialog("酒肆", "客官，袋裏有錢，便來飲宴。宴飲要三十錢。", [
         { label: "花三十錢宴飲享樂", act: () => {
-          if (wineFeastCount() >= 3) return say("酒肆", "三次宴席已經用完了。");
+          if (wineFeastCount() >= 3) return say("酒肆", "你已在店裏宴飲三回，今日不再開席了。");
           if (state.inv.money < 30) {
             openDialog("酒肆", "你囊中不足三十錢。酒肆老闆擺手趕你走：「錢不夠，出去。」", [
               { label: "繼續", act: () => closeDialog() }
@@ -2997,14 +2997,14 @@ window.ART = {
           const texts = [
             "你花了三十錢，獨自在酒肆坐下宴飲。桌上擺滿酒菜，你吃得盡興，臉上滿是歡喜。",
             "你花了三十錢，請一眾人在酒肆宴飲。大家舉杯感謝你請客，你卻沒有第一次那麼快樂。",
-            "你花了三十錢，第三次在酒肆宴飲。席上有妻妾侍奉，美女餵你吃食，你當刻盡情享受，舉杯歡笑，恣意狂歡。"
+            "你花了三十錢，第三次在酒肆宴飲。席上美姬環侍，有人替你斟酒餵食，你當刻盡情享受，舉杯歡笑，恣意狂歡。"
           ];
           const farewell = () => say("酒肆", "歡迎下次再來。", () => {
             closeDialog();
             checkStageDone();
           });
           const following = next === 3
-            ? () => say("酒肆", "惟事後杯盤狼藉，人影散盡，你麻木空虛。", farewell, "cq_feast_3_after")
+            ? () => say("酒肆", "事後杯盤狼藉，人影散盡，你麻木空虛。", farewell, "cq_feast_3_after")
             : farewell;
           finishChoice("酒肆", texts[next - 1], 10, "宴飲", null, scenes[next - 1], following);
         } },
@@ -3018,12 +3018,12 @@ window.ART = {
   function startRepair() {
     closeDialog();
     mini = { kind: "repair", hits: 0, need: 4, pos: 0, dir: 1, zone: 0.42, timer: null };
-    showMini("修渠", "大石卡住水車。橫線上的標記來回移動，進入綠色區域時按「用力」，或按空白鍵。成功四次，便是幫手推開大石，村民便另備渡牌給你。失敗可以再試。");
+    showMini("修渠", "大石卡住水車。橫線上的標記來回移動，進入綠色區域時按「用力」，或按空白鍵。成功四次，即可合力推開大石，村民便另備渡牌給你。失敗可以再試。");
   }
   function startCarry() {
     closeDialog();
     mini = { kind: "carry", hits: 0, need: 4, pos: 0, dir: 1, zone: 0.55, timer: null };
-    showMini("挑水", "幫藥翁挑水。標記進入綠色區域時按「穩住」，或按空白鍵。成功四次，他會分你一份藥。可以重試。");
+    showMini("挑水", "幫藥翁挑水。標記進入綠色區域時按「穩住」，或按空白鍵。成功四次，他會分你一份藥。失敗可以再試。");
   }
 
   function showMini(title, text) {
@@ -3111,7 +3111,7 @@ window.ART = {
     }
     if (n.id === "clerk") {
       if (q[1]) {
-        if (state.flags.stoleDike) return say("庫吏", "你私自扣下修堤公款，囊中雖添銀兩，堤身卻裂痕猶在。水勢驟起，濁流漫上石階，下游屋舍田畝漸遭淹沒。", null, "cq_dike_stolen");
+        if (state.flags.stoleDike) return say("庫吏", "你私自扣下修堤公款，囊中雖添銀兩，堤身卻裂痕猶在。水勢驟起，堤身終於潰決，濁流吞沒屋舍田畝，下游百姓慘遭滅頂。", null, "cq_dike_stolen");
         if (state.flags.fixedDike) return say("庫吏", "你撥款修堤。新堤擋住河水，下游的人得以安穩。", null, "cq_dike_fixed");
         return say("庫吏", "庫裏這筆修堤公款，已經按你當時的處置記了。");
       }
@@ -3119,7 +3119,7 @@ window.ART = {
         { label: "私吞公款，挪作私用", hint: "得到錢，欲望值上升", act: () => {
           state.inv.money += 40; state.flags.stoleDike = true; markQuest(3, 1);
           syncStage3Aftermath();
-          finishChoice("庫吏", "你私自扣下修堤公款，囊中雖添銀兩，堤身卻裂痕猶在。水勢驟起，濁流漫上石階，下游屋舍田畝漸遭淹沒。", 18, "挪用公款", null, "cq_dike_stolen");
+          finishChoice("庫吏", "你私自扣下修堤公款，囊中雖添銀兩，堤身卻裂痕猶在。水勢驟起，堤身終於潰決，濁流吞沒屋舍田畝，下游百姓慘遭滅頂。", 18, "挪用公款", null, "cq_dike_stolen");
         } },
         { label: "撥款修堤", hint: "欲望值不變", act: () => {
           state.flags.fixedDike = true; markQuest(3, 1);
@@ -3166,18 +3166,18 @@ window.ART = {
       state.flags.gotBambooHat = true;
       save();
       renderHud();
-      return say("舊堤百姓", "荒道旁有一名百姓守著一盞暖燈，低聲道：「大人，先前堤下得您活命，小民萬死不敢忘。您脫落的舊官服與烏紗，小民已替您洗淨藏妥；這頂破布斗笠可避風雨，前路群盜環伺，萬望大人自重。」", null, "s4_hat_egg");
+      return say("舊堤百姓", "荒道旁有一名百姓守着一盞暖燈，低聲道：「大人，先前堤下得您活命，小民萬死不敢忘。您脫落的舊官服與烏紗，小民已替您洗淨藏妥；這頂破布斗笠可避風雨，前路群盜環伺，萬望大人自重。」", null, "s4_hat_egg");
     }
     if (n.id === "giver") {
       if (q[0]) {
-        if (state.flags.ate) return say("施食者", "你低下頭，咽下地上那份帶著羞辱的冷食。", null, "cq_shame_eat");
+        if (state.flags.ate) return say("施食者", "你低下頭，咽下地上那份帶着羞辱的冷食。", null, "cq_shame_eat");
         if (state.flags.refusedFood) return say("施食者", "腹中如灼，眼前微暗。你寧可餓死荒野，也不肯咽下這口嗟來之食。", null, "cq_refuse_shame");
         return say("施食者", "那一聲呼喝之後，你已經作過選擇。");
       }
       openDialog("施食者", "路旁有一人持食而立，揚面呼喝：「嗟！來食！」說罷將食置於地上。", [
-        { label: "屈辱進食", hint: "不扣心，欲望值上升", act: () => {
+        { label: "屈辱進食", hint: "生命值不變，欲望值上升", act: () => {
           state.flags.ate = true; markQuest(4, 0);
-          finishChoice("施食者", "你低下頭，咽下地上那份帶著羞辱的冷食。", 14, "食嗟來之食", () => syncStage4Egg(), "cq_shame_eat");
+          finishChoice("施食者", "你低下頭，咽下地上那份帶着羞辱的冷食。", 14, "食嗟來之食", () => syncStage4Egg(), "cq_shame_eat");
         } },
         { label: "拒絕嗟來之食", hint: "生命值 −1，欲望值不變", act: () => {
           state.flags.refusedFood = true; markQuest(4, 0);
@@ -3190,7 +3190,7 @@ window.ART = {
     }
     if (n.id === "bandit") {
       if (q[1]) {
-        if (state.flags.knelt) return say("巡道官差", "你終究屈膝低頭，以錢財與尊嚴換取片刻苟安。", null, "cq_kneel");
+        if (state.flags.knelt) return say("巡道官差", "你終究屈膝低頭，以尊嚴換取片刻苟安。", null, "cq_kneel");
         if (state.flags.stood) return say("巡道官差", "你挺直脊背，不肯屈膝認罪。木杖落下，身上劇痛。", null, "cq_stand");
         return say("巡道官差", "跪或不跪，你當時已經決定了。");
       }
@@ -3199,44 +3199,44 @@ window.ART = {
         ? "官差厲聲喝道：「貪墨事發，速速跪下，交出贓銀畫押認罪，尚可免你一頓皮肉之苦！」"
         : "官差冷笑一聲：「上官有令，速速跪下，交出你私吞的公款並畫押認罪，方可免受皮肉之苦！」";
       openDialog("巡道官差", openLine, [
-        { label: "下跪認罪", hint: "不扣心，欲望值上升", act: () => {
+        { label: "下跪認罪", hint: "生命值不變，欲望值上升", act: () => {
           state.flags.knelt = true; markQuest(4, 1);
-          finishChoice("巡道官差", "你終究屈膝低頭，以錢財與尊嚴換取片刻苟安。", 12, "跪求", () => syncStage4Egg(), "cq_kneel");
+          finishChoice("巡道官差", "你終究屈膝低頭，以尊嚴換取片刻苟安。", 12, "跪求", () => syncStage4Egg(), "cq_kneel");
         } },
         { label: "拒跪拒認", hint: "生命值 −1，欲望值不變", act: () => {
           state.flags.stood = true; markQuest(4, 1);
           state.flags.stage4Unbowed = stage4UnbowedValue() + 1;
           hurtStage4(1);
-          finishChoice("巡道官差", "你挺直脊背，不肯屈膝認罪。木杖落下，身上劇痛，生命值減一。", 0, "不跪", () => syncStage4Egg(), "cq_stand");
+          finishChoice("巡道官差", "你挺直脊背，不肯屈膝認罪。木杖落下，身上劇痛。", 0, "不跪", () => syncStage4Egg(), "cq_stand");
         } }
       ]);
       return;
     }
     if (n.id === "friend") {
-      if (!q[0] || !q[1]) return say("偶沙群盜", "荒道前路未盡，盜影尚在遠處；且先應付沿途遭遇。");
-      if (stage4EggReady() && !state.flags.gotBambooHat) return say("偶沙群盜", "前路燈影搖曳，有位百姓正候在道旁似有要事相告，且先上前一敘。");
+      if (!q[0] || !q[1]) return say("耦沙群盜", "荒道前路未盡，盜影尚在遠處；且先應付沿途遭遇。");
+      if (stage4EggReady() && !state.flags.gotBambooHat) return say("耦沙群盜", "前路燈影搖曳，有位百姓正候在道旁似有要事相告，且先上前一敘。");
       if (q[2]) {
-        if (state.flags.betrayedFriend) return say("偶沙群盜", "刀光落下，你失節亦失命，倒在塵土之中。", null, "cq_betray");
-        if (state.flags.protectedFriend) return say("偶沙群盜", "你氣絕於荒道之上，面目卻依舊安詳。", null, "cq_protect");
-        return say("偶沙群盜", "荒道盡頭這一劫，你已經作過選擇。");
+        if (state.flags.betrayedFriend) return say("耦沙群盜", "刀光落下，你失節亦失命，倒在塵土之中。", null, "cq_betray");
+        if (state.flags.protectedFriend) return say("耦沙群盜", "你氣絕於荒道之上，面目卻依舊安詳。", null, "cq_protect");
+        return say("耦沙群盜", "荒道盡頭這一劫，你已經作過選擇。");
       }
-      openDialog("偶沙群盜", "荒道盡頭，偶沙群盜持刃攔路，盡奪你的行囊與僅餘衣物。", [
-        { label: "從容捨財，神色坦然，不憂不吝。", hint: "牛缺之道｜生命值歸零", act: () => {
+      openDialog("耦沙群盜", "荒道盡頭，耦沙群盜持刃攔路，盡奪你的行囊與僅餘衣物。", [
+        { label: "從容捨財，神色坦然，不憂不吝", hint: "牛缺之道｜生命值歸零", act: () => {
           state.flags.protectedFriend = true; markQuest(4, 2);
           state.flags.stage4Unbowed = stage4UnbowedValue() + 1;
           state.stage4Hp = 0;
           flashStage4Hurt();
           updateStage4Vignette();
           renderHud();
-          finishChoice("偶沙群盜", "群盜見你毫無憂吝之色，追上盤問。你答道：「君子不以所養害其所養。」群盜相顧駭然，低語道：「此人如此賢明，若往見上邦，必困我輩，不如除之。」他們回身追殺而來，你氣絕於荒道之上，面目卻依舊安詳。", 0, "從容捨財", null, "cq_protect", () => { showEnding(); });
+          finishChoice("耦沙群盜", "群盜見你毫無憂吝之色，追上盤問。你答道：「君子不以所養害所養。」群盜相顧駭然，低語道：「此人如此賢明，若往見上邦，必困我輩，不如除之。」他們回身追殺而來，你氣絕於荒道之上，面目卻依舊安詳。", 0, "從容捨財", null, "cq_protect", () => { showEnding(); });
         } },
-        { label: "與盜力爭不休，復追上前卑辭乞還財物。", hint: "燕人弟之道｜失節亦失命", act: () => {
+        { label: "不甘盡失，追上前卑辭乞還財物", hint: "燕人弟之道｜失節亦失命", act: () => {
           state.flags.betrayedFriend = true; markQuest(4, 2);
           state.stage4Hp = 0;
           flashStage4Hurt();
           updateStage4Vignette();
           renderHud();
-          finishChoice("偶沙群盜", "群盜奪物後本已放你離去，見你仍糾纏不休，冷笑怒道：「吾活汝已弘，而追吾不已，迹將著焉！既為盜矣，仁將焉在？」刀光落下，你失節亦失命，倒在塵土之中。", 18, "卑辭乞憐", null, "cq_betray", () => { showEnding(); });
+          finishChoice("耦沙群盜", "群盜奪物後本已放你離去，見你仍糾纏不休，冷笑怒道：「吾活汝弘矣，而追吾不已，跡將著焉！既為盜矣，仁將焉在？」刀光落下，你失節亦失命，倒在塵土之中。", 18, "卑辭乞憐", null, "cq_betray", () => { showEnding(); });
         } }
       ]);
     }
@@ -3266,13 +3266,13 @@ window.ART = {
       if (f.visitedDamEgg || f.inDamEgg) {
         return prefix + "你雖守住底線，既已踏入護堤之下，卻尚未向賢者求取護堤殘燈，仍止步於尋常結局。";
       }
-      return prefix + "你雖守住底線，然尚未見過市集賢者或未在縣衙撥款修堤、踏入護堤之下。若日後補全這段因緣，或可見另一層真正的結局。";
+      return prefix + "你雖守住底線，然尚未遇見市集賢者，或未曾在縣衙撥款修堤、踏入護堤之下。若日後補全這段因緣，或可見另一層真正的結局。";
     }
     if (state.desire > 10 && state.desire <= 65 && unbowed === 3) {
-      return original + "（荒道三關你始終未辱，晚節雖剛，惜前路妥協已多；若能全程將欲望值壓在 10 以下並尋齊賢者與殘燈，即可開啟隱藏真結局。）";
+      return original + "（荒道三關你始終未辱，晚節雖剛，惜前路妥協已多；若能全程保持欲望值不高於 10 並尋齊賢者與殘燈，即可開啟隱藏真結局。）";
     }
     if (state.desire > 10 && state.desire <= 30 && f.metSage && f.gotDamLamp && unbowed < 3) {
-      return original + "（既已得護堤殘燈，若能全程將欲望值壓在 10 以下並於荒道守住三關不辱，即可開啟隱藏真結局。）";
+      return original + "（既已得護堤殘燈，若能全程保持欲望值不高於 10 並於荒道守住三關不辱，即可開啟隱藏真結局。）";
     }
     return original;
   }
@@ -4763,7 +4763,7 @@ window.ART = {
   const PORTRAIT_OF = {
     "漁翁": "p_fisher", "溪邊": "p_fisher", "陳嬸": "p_chen", "商人": "p_merchant", "鄰人": "p_merchant",
     "藥翁": "p_herbal", "守橋人": "p_fisher", "酒肆": "p_wine", "富戶": "p_rich", "庫吏": "p_clerk", "縣衙": "p_clerk",
-    "災民": "p_victim", "施食者": "p_giver", "強人": "p_bandit", "巡道官差": "p_bandit", "同伴": "p_friend", "偶沙群盜": "p_bandit",
+    "災民": "p_victim", "施食者": "p_giver", "強人": "p_bandit", "巡道官差": "p_bandit", "同伴": "p_friend", "耦沙群盜": "p_bandit",
     "舊堤謝帖": "p_victim", "舊堤百姓": "p_victim", "破布斗笠": "p_victim",
     "米商": "p_merchant", "路邊小孩": "p_child", "裝米": "p_merchant", "提示": "p_player",
     "村民": "p_herbal", "修渠": "p_player", "挑水": "p_herbal", "階段完成": "p_player", "四顧": "p_player", "路邊": "p_player", "睡熊": "p_player", "死熊": "p_player",
